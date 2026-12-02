@@ -168,6 +168,33 @@ textarea{min-height:80px;resize:vertical}
 .tile .pill{display:inline-block;background:var(--acc);color:var(--accInk);border-radius:var(--rb);font-size:12px;font-weight:600;padding:3px 10px;margin-top:6px}
 .tile p{margin:0;font-size:13px;color:var(--gMute,var(--mute))}.tile .mini{color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:20;max-width:90vw}
+.neg{color:var(--red)!important}
+.tags{margin-top:6px}.chip.sent{background:var(--soft);color:var(--ink)}.chip.unsent{border:1.5px dashed var(--red);color:var(--red);background:transparent}
+.sub.ground{color:var(--gMute,var(--mute));margin:-6px 0 12px}
+.h3{font-size:17px;margin:16px 0 4px}
+.docs{display:grid;gap:6px;margin-top:6px}
+.docrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--soft);border:0;border-radius:min(var(--r),14px);padding:10px 12px;color:var(--ink);font:inherit;cursor:pointer;min-height:52px}
+.docrow .grow{flex:1}.docrow b{display:block;font-size:15px}.docrow .sub{font-size:12.5px}
+.dico{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;border:2px solid var(--line);color:var(--mute)}
+.dico.ok{background:var(--ink);border-color:var(--ink);color:var(--card)}.dico.part{border-color:var(--red);color:var(--red)}.dico.todo{border-color:var(--red);border-style:dashed}
+.chip.dok{background:var(--ink);color:var(--card)}.chip.dpart{border:1.5px solid var(--red);color:var(--red);background:transparent}.chip.dtodo{background:var(--red);color:#fff}
+@media(max-width:420px){.docrow .chip{display:none}}
+.month-box{background:var(--soft);border-radius:min(var(--r),14px);padding:10px 12px;margin:6px 0 12px}
+.month-box .yield{margin-top:4px}
+.scroll{overflow-x:auto}
+#lock{position:fixed;inset:0;z-index:50;background:var(--bgimg,none),var(--bg);color:var(--gInk,var(--ink));display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 20px);overflow:auto}
+#lock.hide{display:none}
+.lockbox{width:100%;max-width:340px;text-align:center}
+.lockbox h1{font-size:26px;margin:8px 0 4px}.lockbox .sub{color:var(--gMute,var(--mute));min-height:21px}
+.lockic{width:34px;height:34px;color:var(--gInk,var(--ink))}
+.dots{display:flex;justify-content:center;gap:14px;margin:18px 0 22px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid currentColor;opacity:.7}.dots i.on{background:currentColor;opacity:1}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.keys button{height:72px;width:72px;border-radius:50%;justify-self:center;border:0;background:var(--card);color:var(--ink);font:600 26px var(--fb);cursor:pointer;box-shadow:var(--sh)}
+.keys button.txt{background:transparent;box-shadow:none;color:var(--gInk,var(--ink));font-size:15px}
+.keys button:active{transform:scale(.94)}
+.linkbtn{background:none;border:0;color:var(--gInk,var(--ink));text-decoration:underline;font:500 15px var(--fb);min-height:44px;margin-top:6px;cursor:pointer}
+.reccode{font:700 28px/1.2 ui-monospace,Menlo,monospace;letter-spacing:3px;background:var(--card);color:var(--ink);border-radius:12px;padding:16px;margin:16px 0}
+@media(prefers-reduced-motion:no-preference){.shake{animation:sh .35s}@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}}
 .hide{display:none}
 @media(max-width:420px){dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:4px}.two{grid-template-columns:minmax(0,1fr)}h1{font-size:28px}.tiles{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){.sheet{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.4}}}
@@ -179,9 +206,10 @@ textarea{min-height:80px;resize:vertical}
  <button data-tab="accueil"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Bilan<span class="badge hide" id="badge"></span></button>
  <button data-tab="biens"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>Biens</button>
  <button data-tab="loyers"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Loyers</button>
- <button data-tab="reglages"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span>Réglages</button>
+ <button data-tab="reglages"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>Réglages</button>
 </nav>
 <div id="modal"></div>
+<div id="lock" class="hide" role="dialog" aria-modal="true" aria-label="Code PIN"></div>
 <input type="file" id="fileIn" accept=".json,application/json" class="hide">
 <script>
 {
@@ -202,6 +230,7 @@ const fmtD=s=>s?s.split('-').reverse().join('/'):'';
 const perL=p=>{const[y,m]=p.split('-');return MOIS[m-1]+' '+y};
 const lastDay=p=>{const[y,m]=p.split('-').map(Number);return new Date(y,m,0).getDate()};
 const shiftP=(p,k)=>{const[y,m]=p.split('-').map(Number);const d=new Date(y,m-1+k,1);return d.getFullYear()+'-'+pad(d.getMonth()+1)};
+const addMonth=s=>{if(!s)return today();const p=shiftP(s.slice(0,7),1);return p+'-'+pad(Math.min(+s.slice(8,10)||1,lastDay(p)))};
 const range=p=>'du 01/'+p.slice(5)+'/'+p.slice(0,4)+' au '+lastDay(p)+'/'+p.slice(5)+'/'+p.slice(0,4);
 const days=(a,b)=>Math.round((Date.parse(a)-Date.parse(b))/864e5);
 const slug=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -214,29 +243,37 @@ const SKINS=[
  {id:'nuit',nom:'Nuit',d:'Fond sombre, accent corail, chiffres en grand. Reposant pour les yeux.'},
  {id:'pastel',nom:'Doux',d:'Tons pêche et framboise, formes très arrondies. Chaleureux.'},
  {id:'classique',nom:'Classique',d:'Noir sur blanc, titres à empattements, filets fins. Sobre.'}];
-const CATS=['Travaux','Entretien / réparations','Assurance propriétaire','Taxe foncière','Charges de copropriété','Frais de gestion','Intérêts d\'emprunt','Autre'];
+const CAT_ECH='Échéance de crédit',CAT_PROV='Provision sur échéance de crédit';
+const CATS=['Travaux','Entretien / réparations','Assurance propriétaire','Taxe foncière','Charges de copropriété','Frais de gestion',CAT_ECH,CAT_PROV,'Autre'];
+const DOCS=[['contrat','Contrat de bail'],['edle','État des lieux d\'entrée'],['inv','Inventaire du mobilier'],['edls','État des lieux de sortie']];
 
-let S,storeOK=true,instEvt=null;
+let S,storeOK=true,instEvt=null,locked=false,hiddenAt=0,pinFails=0,pinWait=0;
 const ui={tab:'accueil',bien:null,p:curP(),y:+today().slice(0,4)};
 
 function seed(){
  const p0=curP(),deb=shiftP(p0,-14)+'-01',hDeb=shiftP(p0,-30)+'-01',hFin=shiftP(p0,-3)+'-'+pad(lastDay(shiftP(p0,-3)));
+ const ok={b:true,l:true};
  const b1={id:uid(),nom:'Studio Croix-Rousse',adresse:'4 rue des Tilleuls, 69004 Lyon',type:'Studio',prix:98000,notes:'',historique:[],
-  bail:{locataire:'Thomas Martin',email:'thomas.martin@exemple.fr',tel:'06 12 34 56 78',typeBail:'Meublé',debut:deb,fin:'',duree:'1 an renouvelable',loyer:520,charges:45,jour:5,depot:1040,depotVerse:true,depotDate:deb,assurance:iso(new Date(Date.now()+12*864e5)),dateRevision:'',notes:''}};
+  credit:{montant:80000,taux:3.2,duree:240,debut:shiftP(p0,-44)+'-05',assurance:18,mensualite:'',banque:'Banque exemple'},
+  bail:{locataire:'Thomas Martin',email:'thomas.martin@exemple.fr',tel:'06 12 34 56 78',garant:'',typeBail:'Meublé',debut:deb,fin:'',duree:'1 an renouvelable',loyer:520,charges:45,jour:5,depot:1040,depotVerse:true,depotDate:deb,assurance:iso(new Date(Date.now()+12*864e5)),dateRevision:'',notes:'',
+   docs:{contrat:{...ok,date:deb},edle:{...ok,date:deb},inv:{b:true,l:false,date:deb}}}};
  const b2={id:uid(),nom:'T3 Villeurbanne',adresse:'18 avenue des Platanes, 69100 Villeurbanne',type:'Appartement',prix:185000,notes:'Vacant, peinture en cours.',bail:null,
-  historique:[{locataire:'Sophie Bernard',email:'',tel:'06 98 76 54 32',typeBail:'Location vide',debut:hDeb,fin:hFin,duree:'3 ans',loyer:890,charges:110,jour:1,depot:890,depotVerse:true,depotDate:hDeb,notes:'',rest:'',retenues:'',motif:'',restDate:''}]};
+  credit:{montant:160000,taux:3.6,duree:300,debut:shiftP(p0,-54)+'-05',assurance:32,mensualite:'',banque:'Banque exemple'},
+  historique:[{locataire:'Sophie Bernard',email:'',tel:'06 98 76 54 32',garant:'Paul Bernard',typeBail:'Location vide',debut:hDeb,fin:hFin,duree:'3 ans',loyer:890,charges:110,jour:1,depot:890,depotVerse:true,depotDate:hDeb,notes:'',rest:'',retenues:'',motif:'',restDate:'',
+   docs:{contrat:{b:true,l:true,g:true,date:hDeb},edle:{...ok,date:hDeb},edls:{b:true,l:false,date:hFin}}}]};
  const pays=[];
- for(let p=deb.slice(0,7);p<p0;p=shiftP(p,1))pays.push({id:uid(),bienId:b1.id,periode:p,loyer:520,charges:45,recu:565,date:p+'-0'+(3+(+p.slice(5))%3),locataire:'Thomas Martin'});
- for(let p=shiftP(p0,-14);p<=hFin.slice(0,7);p=shiftP(p,1))if(p!==shiftP(p0,-5))pays.push({id:uid(),bienId:b2.id,periode:p,loyer:890,charges:110,recu:1000,date:p+'-02',locataire:'Sophie Bernard'});
+ for(let p=deb.slice(0,7);p<p0;p=shiftP(p,1))pays.push({id:uid(),bienId:b1.id,periode:p,loyer:520,charges:45,recu:565,date:p+'-0'+(3+(+p.slice(5))%3),locataire:'Thomas Martin',envoyee:p<shiftP(p0,-1)?p+'-10':''});
+ for(let p=shiftP(p0,-14);p<=hFin.slice(0,7);p=shiftP(p,1))if(p!==shiftP(p0,-5))pays.push({id:uid(),bienId:b2.id,periode:p,loyer:890,charges:110,recu:1000,date:p+'-02',locataire:'Sophie Bernard',envoyee:p+'-08'});
  const y=p0.slice(0,4);
- const dep=[[b1,y+'-01-12','Assurance propriétaire','Assurance PNO',138],[b1,y+'-10-15','Taxe foncière','Taxe foncière',612],[b2,y+'-01-12','Assurance propriétaire','Assurance PNO',176],[b2,y+'-10-15','Taxe foncière','Taxe foncière',1240],[b2,y+'-'+p0.slice(5)+'-01','Travaux','Peinture séjour et chambres',1450],[b1,y+'-03-20','Entretien / réparations','Remplacement chauffe-eau',390]]
+ const dep=[[b1,y+'-01-12','Assurance propriétaire','Assurance PNO',138],[b1,y+'-10-15','Taxe foncière','Taxe foncière',612],[b2,y+'-01-12','Assurance propriétaire','Assurance PNO',176],[b2,y+'-10-15','Taxe foncière','Taxe foncière',1240],[b2,y+'-'+p0.slice(5)+'-01','Travaux','Peinture séjour et chambres',1450],[b1,y+'-03-20','Entretien / réparations','Remplacement chauffe-eau',390],
+  [b2,shiftP(p0,-2)+'-04',CAT_PROV,'Virement pour couvrir l\'échéance',870],[b2,shiftP(p0,-1)+'-04',CAT_PROV,'Virement pour couvrir l\'échéance',870]]
   .filter(d=>d[1]<=today()).map(d=>({id:uid(),bienId:d[0].id,date:d[1],cat:d[2],libelle:d[3],montant:d[4]}));
- return{v:2,ex:true,skin:null,bailleur:{nom:'Marie Durand',adresse:'12 rue des Lilas, 69003 Lyon',ville:'Lyon'},biens:[b1,b2],paiements:pays,depenses:dep,done:{}};
+ return{v:3,ex:true,skin:null,bailleur:{nom:'Marie Durand',adresse:'12 rue des Lilas, 69003 Lyon',ville:'Lyon'},biens:[b1,b2],paiements:pays,depenses:dep,done:{}};
 }
-const blank=()=>({v:2,skin:S?.skin||null,bailleur:{nom:'',adresse:'',ville:''},biens:[],paiements:[],depenses:[],done:{}});
+const blank=()=>({v:3,skin:S?.skin||null,lock:S?.lock,bailleur:{nom:'',adresse:'',ville:''},biens:[],paiements:[],depenses:[],done:{}});
 function migrate(d){
- if(d.ex&&d.v!==2){const n=seed();n.skin=d.skin||null;return n}
- d.v=2;d.depenses=d.depenses||[];d.done=d.done||{};d.paiements=d.paiements||[];d.bailleur=d.bailleur||{nom:'',adresse:'',ville:''};
+ if(d.ex&&(d.v||1)<3){const n=seed();n.skin=d.skin||null;n.lock=d.lock;return n}
+ d.v=3;d.depenses=d.depenses||[];d.done=d.done||{};d.paiements=d.paiements||[];d.bailleur=d.bailleur||{nom:'',adresse:'',ville:''};
  (d.biens||(d.biens=[])).forEach(b=>{b.historique=b.historique||[];if(b.prix==null)b.prix=''});return d;
 }
 function load(){try{const r=localStorage.getItem(KEY);S=migrate(r?JSON.parse(r):seed())}catch(e){storeOK=false;S=seed()}}
@@ -251,28 +288,64 @@ const covers=(bl,p)=>(!bl.debut||bl.debut<=p+'-'+pad(lastDay(p)))&&(!bl.fin||bl.
 const bailAt=(b,p)=>bails(b).find(bl=>covers(bl,p));
 const payOf=(bid,p)=>S.paiements.find(x=>x.bienId===bid&&x.periode===p);
 const due=x=>num(x.loyer)+num(x.charges);
+const paid=x=>!!x&&num(x.recu)>=due(x);
 function statut(b,p,bl){
  const x=payOf(b.id,p);
- if(x)return num(x.recu)>=due(x)?'paye':'partiel';
+ if(x)return paid(x)?'paye':'partiel';
  const t=today(),cp=t.slice(0,7);
  if(p<cp||(p===cp&&+t.slice(8)>+(bl?.jour||1)))return 'retard';
  return 'attente';
 }
 const LBL={paye:'Payé',partiel:'Partiel',retard:'En retard',attente:'À venir'};
 const chip=s=>'<span class="chip '+s+'">'+LBL[s]+'</span>';
+const sentTag=x=>paid(x)?(x.envoyee?'<span class="chip sent">✓ Quittance envoyée</span>':'<span class="chip unsent">Quittance à envoyer</span>'):'';
+
+/* Crédit : tableau d'amortissement à échéances constantes */
+const LC=new Map();
+function loan(b){
+ const c=b&&b.credit;if(!c||!num(c.montant)||!num(c.duree)||!c.debut)return null;
+ const P=num(c.montant),n=Math.round(num(c.duree)),r=num(c.taux)/1200,M=num(c.mensualite)||(r?P*r/(1-Math.pow(1+r,-n)):P/n),k=[P,n,r,M,c.debut,num(c.assurance)].join('|');
+ const hit=LC.get(b.id);if(hit&&hit.k===k)return hit;
+ const rows={};let rem=P,p=c.debut.slice(0,7),tot=0;
+ for(let i=0;i<n&&rem>0.005;i++){const it=rem*r,cap=Math.min(rem,M-it);rem-=cap;tot+=it;rows[p]={it,cap,crd:Math.max(0,rem)};p=shiftP(p,1)}
+ const L={k,P,M,ass:num(c.assurance),rows,first:c.debut.slice(0,7),last:shiftP(p,-1),tot};LC.set(b.id,L);return L;
+}
+const loanAt=(L,p)=>{const r=L&&L.rows[p];return r?{ech:L.M+L.ass,it:r.it,cap:r.cap,ass:L.ass}:null};
+const crdAt=(L,p)=>!L?0:p<L.first?L.P:p>=L.last?0:L.rows[p].crd;
+
 function yearStats(Y,onlyB){
  const cp=curP(),biens=onlyB?[onlyB]:S.biens,months=[];
- for(let m=1;m<=12;m++)months.push({p:Y+'-'+pad(m),rev:0,dep:0});
+ for(let m=1;m<=12;m++)months.push({p:Y+'-'+pad(m),rev:0,dep:0,cred:0});
  let imp=0,occ=0,slots=0,hc=0;const per={};
- biens.forEach(b=>{per[b.id]={rev:0,dep:0,hc:0};
+ biens.forEach(b=>{const L=loan(b),P=per[b.id]={rev:0,dep:0,hc:0,cred:0,it:0,ass:0,cap:0,gap:0,prov:0,ign:0};
   months.forEach(M=>{
-   const x=payOf(b.id,M.p);
-   if(x){M.rev+=num(x.recu);per[b.id].rev+=num(x.recu);const h=due(x)?num(x.recu)*num(x.loyer)/due(x):0;per[b.id].hc+=h;hc+=h}
-   if(M.p<=cp){slots++;const bl=bailAt(b,M.p);if(bl){occ++;const s=statut(b,M.p,bl);if(s==='retard'||s==='partiel')imp+=Math.max(0,(x?due(x):num(bl.loyer)+num(bl.charges))-(x?num(x.recu):0))}}
+   const x=payOf(b.id,M.p);let r=0;
+   if(x){r=num(x.recu);M.rev+=r;P.rev+=r;const h=due(x)?r*num(x.loyer)/due(x):0;P.hc+=h;hc+=h}
+   if(M.p<=cp){slots++;const bl=bailAt(b,M.p);if(bl){occ++;const s=statut(b,M.p,bl);if(s==='retard'||s==='partiel')imp+=Math.max(0,(x?due(x):num(bl.loyer)+num(bl.charges))-(x?num(x.recu):0))}
+    const a=loanAt(L,M.p);if(a){M.cred+=a.ech;P.cred+=a.ech;P.it+=a.it;P.ass+=a.ass;P.cap+=a.cap;P.gap+=Math.max(0,a.ech-r)}}
   })});
- S.depenses.forEach(d=>{if(d.date?.slice(0,4)!==String(Y)||!per[d.bienId])return;const M=months[+d.date.slice(5,7)-1];M.dep+=num(d.montant);per[d.bienId].dep+=num(d.montant)});
- const rev=months.reduce((a,M)=>a+M.rev,0),dep=months.reduce((a,M)=>a+M.dep,0);
- return{months,rev,dep,net:rev-dep,imp,occ:slots?occ/slots:NaN,per,hc};
+ S.depenses.forEach(d=>{if(d.date?.slice(0,4)!==String(Y)||!per[d.bienId])return;const P=per[d.bienId],M=months[+d.date.slice(5,7)-1],v=num(d.montant);
+  if(d.cat===CAT_PROV){P.prov+=v;return}
+  if(d.cat===CAT_ECH){if(loan(bienOf(d.bienId))){P.ign+=v;return}M.cred+=v;P.cred+=v;return}
+  M.dep+=v;P.dep+=v});
+ const sum=k=>months.reduce((a,M)=>a+M[k],0),ps=k=>Object.values(per).reduce((a,P)=>a+P[k],0);
+ const rev=sum('rev'),dep=sum('dep'),cred=sum('cred'),endP=(Y+'-12')<cp?Y+'-12':cp;
+ const loans=biens.filter(b=>loan(b));
+ return{months,rev,dep,cred,cf:rev-dep-cred,imp,occ:slots?occ/slots:NaN,per,hc,gap:ps('gap'),prov:ps('prov'),it:ps('it'),cap:ps('cap'),
+  crd:loans.reduce((a,b)=>a+crdAt(loan(b),endP),0),hasLoan:loans.length>0};
+}
+const docParties=(B,k)=>['b','l',...(k==='contrat'&&B.garant?['g']:[])];
+function docSt(B,k,cur){
+ const d=(B.docs||{})[k]||{};const na=d.na!=null?d.na:(k==='inv'&&B.typeBail!=='Meublé');
+ if(na)return 'na';const ps=docParties(B,k),n=ps.filter(p=>d[p]).length;
+ if(n===ps.length)return 'ok';if(k==='edls'&&cur&&!n)return 'later';return n?'part':'todo';
+}
+const DLBL={ok:'Signé par tous',part:'Signature en attente',todo:'À faire',na:'Non concerné',later:'En fin de bail'};
+function docRows(b,B,hi){
+ const cur=hi==null;
+ return '<div class="docs">'+DOCS.map(([k,l])=>{const s=docSt(B,k,cur),d=(B.docs||{})[k]||{};
+  const who=docParties(B,k).map(p=>({b:'Bailleur',l:'Locataire',g:'Garant'}[p]+(d[p]?' ✓':' ·'))).join('  ');
+  return '<button class="docrow" data-a="doc" data-id="'+b.id+'" data-k="'+k+'"'+(cur?'':' data-h="'+hi+'"')+'><span class="dico '+s+'">'+(s==='ok'?'✓':s==='part'?'½':s==='na'?'–':'')+'</span><span class="grow"><b>'+l+'</b><span class="sub">'+(s==='na'||s==='later'?DLBL[s]:who+(d.date?' · '+fmtD(d.date):''))+'</span></span><span class="chip d'+s+'">'+DLBL[s]+'</span></button>'}).join('')+'</div>';
 }
 function reminders(){
  const t=today(),out=[];
@@ -287,8 +360,12 @@ function reminders(){
     const d=days(D,t);if(d<=45)add('rev',b,D,'Révision annuelle du loyer',(d<0?'Date passée le ':'Le ')+fmtD(D)+' · loyer actuel '+eur(B.loyer),d<0,'bail')}
    if(B.assurance){const d=days(B.assurance,t);if(d<=30)add('ass',b,B.assurance,d<0?'Attestation d\'assurance expirée':'Assurance du locataire à renouveler',B.locataire+' · échéance le '+fmtD(B.assurance),d<0,'bail')}
    if(!B.depotVerse&&num(B.depot)>0)add('dep',b,B.debut||'x','Dépôt de garantie non versé',B.locataire+' · '+eur(B.depot),true,'bail');
+   ['contrat','edle','inv'].forEach(k=>{const s=docSt(B,k,true);if(s==='part'||s==='todo')add('doc'+k,b,B.debut||'x',DOCS.find(d=>d[0]===k)[1]+(s==='part'?' : signature en attente':' : à faire'),B.locataire,days(t,B.debut||t)>30,'doc-'+k)});
   }
-  (b.historique||[]).forEach((h,i)=>{if(h.depotVerse&&num(h.depot)>0&&!h.restDate)add('rst'+i,b,h.fin||'x','Dépôt de garantie à restituer',h.locataire+' · '+eur(h.depot)+' · bail terminé le '+fmtD(h.fin),days(t,h.fin||t)>30,'hist'+i)});
+  (b.historique||[]).forEach((h,i)=>{
+   if(h.depotVerse&&num(h.depot)>0&&!h.restDate)add('rst'+i,b,h.fin||'x','Dépôt de garantie à restituer',h.locataire+' · '+eur(h.depot)+' · bail terminé le '+fmtD(h.fin),days(t,h.fin||t)>30,'hist'+i);
+   const s=docSt(h,'edls');if(s==='part'||s==='todo')add('edls'+i,b,h.fin||'x','État des lieux de sortie'+(s==='part'?' : signature en attente':' : à faire'),h.locataire,true,'hdoc-'+i);
+  });
  });
  return out.sort((a,c)=>a.date.localeCompare(c.date));
 }
@@ -314,22 +391,23 @@ function vBilan(){
  const Y=ui.y,st=yearStats(Y),rem=reminders(),isCur=Y===+today().slice(0,4);
  let h=head('Bilan',S.biens.length+' bien'+(S.biens.length>1?'s':'')+' en gestion','<button class="btn sm ghost" data-a="skins">Style</button>');
  h+='<div class="stepper"><button data-a="prevY" aria-label="Année précédente">‹</button><strong>'+Y+(isCur?' (en cours)':'')+'</strong><button data-a="nextY" aria-label="Année suivante">›</button></div>';
- h+='<div class="card hero" style="margin-top:12px"><span>Résultat net '+Y+'</span><b>'+eur0(st.net)+'</b><span>Encaissé moins dépenses, charges locatives incluses</span></div>';
- h+='<div class="kpis"><div><span>Encaissé</span><b>'+eur0(st.rev)+'</b></div><div><span>Dépenses</span><b>'+eur0(st.dep)+'</b></div><div class="'+(st.imp>0?'alert':'')+'"><span>Impayés</span><b>'+eur0(st.imp)+'</b></div><div><span>Occupation</span><b>'+pct(st.occ)+'</b></div></div>';
+ h+='<div class="card hero" style="margin-top:12px"><span>Cash-flow '+Y+'</span><b class="'+(st.cf<0?'neg':'')+'">'+eur0(st.cf)+'</b><span>Encaissé moins dépenses et échéances de crédit</span></div>';
+ h+='<div class="kpis"><div><span>Encaissé</span><b>'+eur0(st.rev)+'</b></div><div><span>Dépenses</span><b>'+eur0(st.dep)+'</b></div><div><span>Échéances de crédit</span><b>'+eur0(st.cred)+'</b></div><div class="'+(st.imp>0?'alert':'')+'"><span>Impayés</span><b>'+eur0(st.imp)+'</b></div><div><span>Occupation</span><b>'+pct(st.occ)+'</b></div><div><span>Capital restant dû</span><b>'+(st.hasLoan?eur0(st.crd):'—')+'</b></div></div>';
+ if(st.hasLoan)h+='<div class="card"><div class="yield"><span>Intérêts payés<b>'+eur0(st.it)+'</b></span><span>À combler de ta poche<b class="'+(st.gap>st.prov+0.5?'neg':'')+'">'+eur0(st.gap)+'</b></span><span>Provisions versées<b>'+eur0(st.prov)+'</b></span></div><p class="sub" style="margin:8px 0 0">« À combler » : part des échéances que le loyer encaissé ne couvre pas, mois par mois.</p></div>';
  h+='<div class="sec"><h2>À faire</h2><span class="sub">'+(rem.length?rem.length+' rappel'+(rem.length>1?'s':''):'')+'</span></div><div class="card">'+(rem.length?rem.map(r=>
-  '<div class="rem"><span class="dot'+(r.urg?' urg':'')+'"></span><div class="grow"><b>'+esc(r.titre)+'</b><div class="sub">'+esc(r.b.nom)+' · '+esc(r.txt)+'</div><div class="row"><button class="btn sm ghost" data-a="remGo" data-id="'+r.b.id+'" data-act="'+r.act+'">'+(r.act==='bail'?'Mettre à jour':'Voir')+'</button><button class="btn sm ghost" data-a="done" data-k="'+esc(r.k)+'">C\'est fait</button></div></div></div>').join(''):'<p class="sub" style="margin:0">Rien à signaler. Les rappels apparaissent ici avant une fin de bail, une révision de loyer ou une échéance d\'assurance.</p>')+'</div>';
- const mx=Math.max(1,...st.months.map(M=>Math.max(M.rev,M.dep)));
- h+='<div class="sec"><h2>Mois par mois</h2></div><div class="card"><div class="legend"><span><i style="background:var(--c1)"></i>Encaissé</span><span><i style="background:var(--c2)"></i>Dépenses</span></div>';
- if(st.rev+st.dep>0){
-  h+='<div class="axis"><span>'+eur0(mx)+'</span><span>'+eur0(mx/2)+' au milieu</span></div><div class="chart" id="chart">'+st.months.map((M,i)=>'<div class="col" data-i="'+i+'" tabindex="0" aria-label="'+perL(M.p)+'"><i style="height:'+(M.rev/mx*100)+'%;background:var(--c1)"></i><i style="height:'+(M.dep/mx*100)+'%;background:var(--c2)"></i></div>').join('')+'</div><div class="months">'+MOIS.map(m=>'<span>'+m[0].toUpperCase()+'</span>').join('')+'</div><div class="tip" id="tip">Touche un mois pour voir le détail.</div>';
-  h+='<details><summary>Tableau mensuel</summary><table><thead><tr><th>Mois</th><th>Encaissé</th><th>Dépenses</th><th>Net</th></tr></thead><tbody>'+st.months.map(M=>'<tr><td>'+MOIS[+M.p.slice(5)-1]+'</td><td>'+eur0(M.rev)+'</td><td>'+eur0(M.dep)+'</td><td>'+eur0(M.rev-M.dep)+'</td></tr>').join('')+'</tbody></table></details>';
- }else h+='<p class="sub">Aucun encaissement ni dépense en '+Y+'.</p>';
+  '<div class="rem"><span class="dot'+(r.urg?' urg':'')+'"></span><div class="grow"><b>'+esc(r.titre)+'</b><div class="sub">'+esc(r.b.nom)+' · '+esc(r.txt)+'</div><div class="row"><button class="btn sm ghost" data-a="remGo" data-id="'+r.b.id+'" data-act="'+r.act+'">'+(r.act==='bien'?'Voir':'Mettre à jour')+'</button><button class="btn sm ghost" data-a="done" data-k="'+esc(r.k)+'">C\'est fait</button></div></div></div>').join(''):'<p class="sub" style="margin:0">Rien à signaler. Les rappels apparaissent ici avant une fin de bail, une révision de loyer, une échéance d\'assurance, ou quand un document reste à signer.</p>')+'</div>';
+ const mx=Math.max(1,...st.months.map(M=>Math.max(M.rev,M.dep+M.cred)));
+ h+='<div class="sec"><h2>Mois par mois</h2></div><div class="card"><div class="legend"><span><i style="background:var(--c1)"></i>Encaissé</span><span><i style="background:var(--c2)"></i>Dépenses et crédit</span></div>';
+ if(st.rev+st.dep+st.cred>0){
+  h+='<div class="axis"><span>'+eur0(mx)+'</span><span>'+eur0(mx/2)+' au milieu</span></div><div class="chart" id="chart">'+st.months.map((M,i)=>'<div class="col" data-i="'+i+'" tabindex="0" aria-label="'+perL(M.p)+'"><i style="height:'+(M.rev/mx*100)+'%;background:var(--c1)"></i><i style="height:'+((M.dep+M.cred)/mx*100)+'%;background:var(--c2)"></i></div>').join('')+'</div><div class="months">'+MOIS.map(m=>'<span>'+m[0].toUpperCase()+'</span>').join('')+'</div><div class="tip" id="tip">Touche un mois pour voir le détail.</div>';
+  h+='<details><summary>Tableau mensuel</summary><div class="scroll"><table><thead><tr><th>Mois</th><th>Encaissé</th><th>Dépenses</th><th>Crédit</th><th>Cash-flow</th></tr></thead><tbody>'+st.months.map(M=>'<tr><td>'+MOIS[+M.p.slice(5)-1]+'</td><td>'+eur0(M.rev)+'</td><td>'+eur0(M.dep)+'</td><td>'+eur0(M.cred)+'</td><td>'+eur0(M.rev-M.dep-M.cred)+'</td></tr>').join('')+'</tbody></table></div></details>';
+ }else h+='<p class="sub">Aucun mouvement en '+Y+'.</p>';
  h+='</div>';
  if(S.biens.length){
-  h+='<div class="sec"><h2>Par bien</h2></div>'+S.biens.map(b=>{const p=st.per[b.id],pr=num(b.prix);
-   return '<button class="item" data-a="openBien" data-id="'+b.id+'"><span class="grow"><b>'+esc(b.nom)+'</b><span class="yield"><span>Encaissé<b>'+eur0(p.rev)+'</b></span><span>Dépenses<b>'+eur0(p.dep)+'</b></span><span>Net<b>'+eur0(p.rev-p.dep)+'</b></span>'+
-   (pr?'<span>Rdt brut<b>'+pct(p.hc/pr)+'</b></span><span>Rdt net<b>'+pct((p.hc-p.dep)/pr)+'</b></span><span></span>':'')+'</span>'+(pr?'':'<span class="sub">Ajoute le prix d\'achat pour voir le rendement.</span>')+'</span><span class="chev">›</span></button>'}).join('');
-  h+='<p class="sub">Rendement brut : loyers hors charges encaissés sur l\'année, divisés par le prix d\'achat. Rendement net : idem après dépenses. Avant impôts et crédit'+(isCur?'. Année en cours, donc partielle.':'.')+'</p>';
+  h+='<div class="sec"><h2>Par bien</h2></div>'+S.biens.map(b=>{const p=st.per[b.id],pr=num(b.prix),cf=p.rev-p.dep-p.cred;
+   return '<button class="item" data-a="openBien" data-id="'+b.id+'"><span class="grow"><b>'+esc(b.nom)+'</b><span class="yield"><span>Encaissé<b>'+eur0(p.rev)+'</b></span><span>Dépenses<b>'+eur0(p.dep)+'</b></span><span>Crédit<b>'+eur0(p.cred)+'</b></span><span>Cash-flow<b class="'+(cf<0?'neg':'')+'">'+eur0(cf)+'</b></span>'+
+   (pr?'<span>Rdt brut<b>'+pct(p.hc/pr)+'</b></span><span>Rdt net<b>'+pct((p.hc-p.dep-p.it-p.ass)/pr)+'</b></span>':'')+'</span>'+(pr?'':'<span class="sub">Ajoute le prix d\'achat pour voir le rendement.</span>')+'</span><span class="chev">›</span></button>'}).join('');
+  h+='<p class="sub">Rendement brut : loyers hors charges encaissés sur l\'année, divisés par le prix d\'achat. Rendement net : après dépenses, intérêts et assurance d\'emprunt (le capital remboursé n\'est pas une charge). Avant impôts'+(isCur?'. Année en cours, donc partielle.':'.')+'</p>';
  }
  return h;
 }
@@ -342,29 +420,40 @@ function vBiens(){
   (bl?'<span class="chip">Loué · '+esc(bl.locataire)+'</span> '+chip(statut(b,p,bl)):'<span class="chip">Vacant</span>')+'</span><span class="chev">›</span></button>'}).join('');
 }
 function vBien(b){
- const B=b.bail,Y=ui.y,st=yearStats(Y,b),pr=num(b.prix);
+ const B=b.bail,Y=ui.y,st=yearStats(Y,b),P=st.per[b.id],pr=num(b.prix),L=loan(b),cp=curP();
  let h='<button class="back" data-a="backList">‹ Retour</button>'+head(esc(b.nom),esc(b.type));
  h+='<div class="card"><h2>Caractéristiques</h2><dl><dt>Type</dt><dd>'+esc(b.type)+'</dd><dt>Adresse</dt><dd>'+(esc(b.adresse)||'—')+'</dd><dt>Prix d\'achat</dt><dd class="nw">'+(pr?eur0(pr):'—')+'</dd>'+(b.notes?'<dt>Notes</dt><dd>'+esc(b.notes)+'</dd>':'')+'</dl><div class="row"><button class="btn sm ghost" data-a="editBien" data-id="'+b.id+'">Modifier</button><button class="btn sm danger" data-a="delBien" data-id="'+b.id+'">Supprimer</button></div></div>';
  h+='<div class="card"><h2>Locataire en cours</h2>';
  if(B){
-  h+='<dl><dt>Locataire</dt><dd>'+esc(B.locataire)+'</dd>'+(B.tel?'<dt>Téléphone</dt><dd>'+esc(B.tel)+'</dd>':'')+(B.email?'<dt>E-mail</dt><dd>'+esc(B.email)+'</dd>':'')+
+  h+='<dl><dt>Locataire</dt><dd>'+esc(B.locataire)+'</dd>'+(B.tel?'<dt>Téléphone</dt><dd>'+esc(B.tel)+'</dd>':'')+(B.email?'<dt>E-mail</dt><dd>'+esc(B.email)+'</dd>':'')+(B.garant?'<dt>Garant</dt><dd>'+esc(B.garant)+'</dd>':'')+
   '<dt>Type de bail</dt><dd>'+esc(B.typeBail)+(B.duree?' · '+esc(B.duree):'')+'</dd><dt>Début</dt><dd>'+(fmtD(B.debut)||'—')+'</dd><dt>Fin</dt><dd>'+(fmtD(B.fin)||'Non définie')+'</dd>'+
   '<dt>Loyer hors charges</dt><dd class="nw">'+eur(B.loyer)+'</dd><dt>Charges</dt><dd class="nw">'+eur(B.charges)+'</dd><dt>Total mensuel</dt><dd class="nw"><b>'+eur(num(B.loyer)+num(B.charges))+'</b></dd>'+
   '<dt>Échéance</dt><dd>Le '+esc(B.jour)+' du mois</dd><dt>Dépôt de garantie</dt><dd>'+eur(B.depot)+' · '+(B.depotVerse?'versé'+(B.depotDate?' le '+fmtD(B.depotDate):''):'<span style="color:var(--red)">non versé</span>')+'</dd>'+
   '<dt>Révision du loyer</dt><dd>'+(B.dateRevision?'Le '+fmtD(B.dateRevision).slice(0,5)+' chaque année':'À la date anniversaire du bail')+'</dd><dt>Assurance locataire</dt><dd>'+(B.assurance?'Valable jusqu\'au '+fmtD(B.assurance):'Non renseignée')+'</dd>'+
-  (B.notes?'<dt>Notes</dt><dd>'+esc(B.notes)+'</dd>':'')+'</dl><div class="row"><button class="btn sm ghost" data-a="editBail" data-id="'+b.id+'">Modifier le bail</button><button class="btn sm danger" data-a="endBail" data-id="'+b.id+'">Terminer le bail</button></div>';
+  (B.notes?'<dt>Notes</dt><dd>'+esc(B.notes)+'</dd>':'')+'</dl><h3 class="h3">Documents et signatures</h3>'+docRows(b,B)+'<div class="row" style="margin-top:12px"><button class="btn sm ghost" data-a="editBail" data-id="'+b.id+'">Modifier le bail</button><button class="btn sm danger" data-a="endBail" data-id="'+b.id+'">Terminer le bail</button></div>';
  }else h+='<p class="sub">Aucun locataire actuellement.</p><button class="btn" data-a="editBail" data-id="'+b.id+'">+ Ajouter un locataire</button>';
  h+='</div>';
- h+='<div class="card"><h2>Rendement '+Y+'</h2><div class="yield"><span>Encaissé<b>'+eur0(st.rev)+'</b></span><span>Dépenses<b>'+eur0(st.dep)+'</b></span><span>Net<b>'+eur0(st.net)+'</b></span>'+(pr?'<span>Rdt brut<b>'+pct(st.hc/pr)+'</b></span><span>Rdt net<b>'+pct((st.hc-st.dep)/pr)+'</b></span>':'')+'</div>'+(pr?'':'<p class="sub">Renseigne le prix d\'achat pour calculer le rendement.</p>')+'</div>';
+ h+='<div class="card"><h2>Crédit</h2>';
+ if(L){const c=b.credit,a=loanAt(L,cp),x=payOf(b.id,cp),r=x?num(x.recu):0,bal=P.prov-P.gap;
+  h+='<dl>'+(c.banque?'<dt>Banque</dt><dd>'+esc(c.banque)+'</dd>':'')+'<dt>Montant emprunté</dt><dd class="nw">'+eur0(L.P)+'</dd><dt>Taux</dt><dd>'+num(c.taux).toLocaleString('fr-FR')+' %</dd><dt>Durée</dt><dd>'+Math.round(num(c.duree))+' mois · fin en '+perL(L.last)+'</dd>'+
+  '<dt>Mensualité</dt><dd class="nw">'+eur(L.M)+(L.ass?' + '+eur(L.ass)+' d\'assurance':'')+'</dd><dt>Capital restant dû</dt><dd class="nw"><b>'+eur0(crdAt(L,cp))+'</b></dd><dt>Coût total des intérêts</dt><dd class="nw">'+eur0(L.tot)+'</dd></dl>';
+  if(a)h+='<div class="month-box"><b>Ce mois-ci</b><div class="yield"><span>Échéance<b>'+eur(a.ech)+'</b></span><span>Loyer encaissé<b>'+eur(r)+'</b></span><span>À combler<b class="'+(a.ech>r?'neg':'')+'">'+eur(Math.max(0,a.ech-r))+'</b></span></div></div>';
+  h+='<div class="yield"><span>Intérêts '+Y+'<b>'+eur0(P.it)+'</b></span><span>À combler '+Y+'<b>'+eur0(P.gap)+'</b></span><span>Provisions '+Y+'<b>'+eur0(P.prov)+'</b></span></div>'+
+  (P.gap>0.5||P.prov>0?'<p class="sub">'+(bal>=-0.5?'Les provisions versées couvrent l\'écart de l\'année.':'Il reste '+eur0(-bal)+' à verser pour couvrir l\'écart de l\'année.')+'</p>':'')+
+  '<div class="row" style="margin-top:10px"><button class="btn sm ghost" data-a="editCredit" data-id="'+b.id+'">Modifier le crédit</button><button class="btn sm ghost" data-a="addProv" data-id="'+b.id+'" data-v="'+Math.round(Math.max(0,(a?a.ech:0)-r))+'">+ Provision</button><button class="btn sm danger" data-a="delCredit" data-id="'+b.id+'">Supprimer</button></div>';
+ }else h+='<p class="sub">Aucun crédit renseigné. Ajoute-le pour suivre les échéances, le capital restant dû et le cash-flow.</p><button class="btn" data-a="editCredit" data-id="'+b.id+'">+ Ajouter un crédit</button>';
+ h+='</div>';
+ h+='<div class="card"><h2>Rendement '+Y+'</h2><div class="yield"><span>Encaissé<b>'+eur0(P.rev)+'</b></span><span>Dépenses<b>'+eur0(P.dep)+'</b></span><span>Crédit<b>'+eur0(P.cred)+'</b></span><span>Cash-flow<b class="'+(st.cf<0?'neg':'')+'">'+eur0(st.cf)+'</b></span>'+(pr?'<span>Rdt brut<b>'+pct(P.hc/pr)+'</b></span><span>Rdt net<b>'+pct((P.hc-P.dep-P.it-P.ass)/pr)+'</b></span>':'')+'</div>'+(pr?'':'<p class="sub">Renseigne le prix d\'achat pour calculer le rendement.</p>')+'</div>';
  const ds=S.depenses.filter(d=>d.bienId===b.id).sort((a,c)=>c.date.localeCompare(a.date));
  h+='<div class="sec"><h2>Dépenses</h2><button class="btn sm" data-a="addDep" data-id="'+b.id+'">+ Dépense</button></div>';
- h+=ds.length?'<div class="card">'+ds.slice(0,ui.allDep?999:6).map(d=>'<div class="rem" data-a="editDep" data-id="'+d.id+'" style="cursor:pointer"><div class="grow"><b>'+esc(d.libelle||d.cat)+'</b><div class="sub">'+esc(d.cat)+' · '+fmtD(d.date)+'</div></div><b class="nw">'+eur(d.montant)+'</b></div>').join('')+(ds.length>6&&!ui.allDep?'<button class="btn sm ghost full" data-a="allDep">Voir les '+ds.length+' dépenses</button>':'')+'</div>':'<div class="card empty">Aucune dépense enregistrée.</div>';
+ h+=ds.length?'<div class="card">'+ds.slice(0,ui.allDep?999:6).map(d=>{const note=d.cat===CAT_PROV?' · hors dépenses':d.cat===CAT_ECH&&L?' · ignorée (crédit automatique)':'';
+  return '<div class="rem" data-a="editDep" data-id="'+d.id+'" style="cursor:pointer"><div class="grow"><b>'+esc(d.libelle||d.cat)+'</b><div class="sub">'+esc(d.cat)+' · '+fmtD(d.date)+note+'</div></div><b class="nw">'+eur(d.montant)+'</b></div>'}).join('')+(ds.length>6&&!ui.allDep?'<button class="btn sm ghost full" data-a="allDep">Voir les '+ds.length+' dépenses</button>':'')+'</div>':'<div class="card empty">Aucune dépense enregistrée.</div>';
  const ps=S.paiements.filter(x=>x.bienId===b.id).sort((a,c)=>c.periode.localeCompare(a.periode));
- h+='<div class="sec"><h2>Loyers encaissés</h2>'+(B?'<button class="btn sm" data-a="pay" data-id="'+b.id+'" data-p="'+curP()+'">+ Encaissement</button>':'')+'</div>';
+ h+='<div class="sec"><h2>Loyers encaissés</h2>'+(B?'<button class="btn sm" data-a="pay" data-id="'+b.id+'" data-p="'+cp+'">+ Encaissement</button>':'')+'</div>';
  h+=ps.length?ps.slice(0,ui.allPay?999:6).map(stubPay).join('')+(ps.length>6&&!ui.allPay?'<button class="btn sm ghost full" data-a="allPay">Voir les '+ps.length+' loyers</button>':''):'<div class="card empty">Aucun loyer enregistré.</div>';
  const H=b.historique||[];
  h+='<div class="sec"><h2>Anciens locataires</h2></div>';
- h+=H.length?H.map((x,i)=>'<button class="item" data-a="hist" data-id="'+b.id+'" data-i="'+i+'"><span class="grow"><b>'+esc(x.locataire)+'</b><span class="sub">'+fmtD(x.debut)+' au '+fmtD(x.fin)+'</span><br>'+depChip(x)+'</span><span class="chev">›</span></button>').join(''):'<div class="card empty">Aucun ancien locataire.</div>';
+ h+=H.length?H.map((x,i)=>'<button class="item" data-a="hist" data-id="'+b.id+'" data-i="'+i+'"><span class="grow"><b>'+esc(x.locataire)+'</b><span class="sub">'+fmtD(x.debut)+' au '+fmtD(x.fin)+'</span><br>'+depChip(x)+' <span class="chip d'+docSt(x,'edls')+'">Sortie : '+DLBL[docSt(x,'edls')].toLowerCase()+'</span></span><span class="chev">›</span></button>').join(''):'<div class="card empty">Aucun ancien locataire.</div>';
  return h;
 }
 function depChip(x){
@@ -373,28 +462,31 @@ function depChip(x){
  return '<span class="chip">Dépôt restitué le '+fmtD(x.restDate)+'</span>';
 }
 function stubPay(x){
- const ok=num(x.recu)>=due(x);
- return '<div class="stub"><div class="main"><b style="text-transform:capitalize">'+perL(x.periode)+'</b> '+chip(ok?'paye':'partiel')+'<div class="sub">'+esc(x.locataire)+' · reçu '+eur(x.recu)+' sur '+eur(due(x))+(x.date?' le '+fmtD(x.date):'')+'</div></div>'+
+ const ok=paid(x);
+ return '<div class="stub"><div class="main"><b style="text-transform:capitalize">'+perL(x.periode)+'</b> '+chip(ok?'paye':'partiel')+'<div class="sub">'+esc(x.locataire)+' · reçu '+eur(x.recu)+' sur '+eur(due(x))+(x.date?' le '+fmtD(x.date):'')+'</div>'+(ok?'<div class="tags">'+sentTag(x)+'</div>':'')+'</div>'+
  '<div class="side">'+(ok?'<button class="btn sm" data-a="quit" data-id="'+x.id+'">Quittance</button>':'')+'<button class="btn sm ghost" data-a="editPay" data-id="'+x.id+'">Modifier</button></div></div>';
 }
 function vLoyers(){
  const p=ui.p,list=S.biens.map(b=>[b,bailAt(b,p)]).filter(a=>a[1]);
- let att=0,enc=0;
- list.forEach(([b,bl])=>{const x=payOf(b.id,p);att+=x?due(x):num(bl.loyer)+num(bl.charges);enc+=x?num(x.recu):0});
+ let att=0,enc=0,toSend=0;
+ list.forEach(([b,bl])=>{const x=payOf(b.id,p);att+=x?due(x):num(bl.loyer)+num(bl.charges);enc+=x?num(x.recu):0;if(paid(x)&&!x.envoyee)toSend++});
  const reste=Math.max(0,att-enc);
  let h=head('Suivi des loyers')+'<div class="stepper"><button data-a="prevM" aria-label="Mois précédent">‹</button><strong class="cap">'+perL(p)+'</strong><button data-a="nextM" aria-label="Mois suivant">›</button></div>';
  h+='<div class="sum"><div><span>Attendu</span><b>'+eur0(att)+'</b></div><div><span>Encaissé</span><b>'+eur0(enc)+'</b></div><div class="'+(reste>0?'alert':'')+'"><span>Reste dû</span><b>'+eur0(reste)+'</b></div></div>';
+ if(toSend)h+='<p class="sub ground">'+toSend+' quittance'+(toSend>1?'s':'')+' à envoyer ce mois-ci.</p>';
  if(!list.length)return h+'<div class="card empty">Aucun bien loué sur ce mois.</div>';
  return h+list.map(([b,bl])=>{
   const s=statut(b,p,bl),x=payOf(b.id,p),d=x?due(x):num(bl.loyer)+num(bl.charges);
-  return '<div class="stub"><div class="main"><b>'+esc(b.nom)+'</b> '+chip(s)+'<div class="sub">'+esc(x?x.locataire:bl.locataire)+' · '+eur(d)+' · échéance le '+esc(bl.jour)+'</div>'+(x?'<div class="sub">Reçu '+eur(x.recu)+(x.date?' le '+fmtD(x.date):'')+'</div>':'')+'</div>'+
+  return '<div class="stub"><div class="main"><b>'+esc(b.nom)+'</b> '+chip(s)+'<div class="sub">'+esc(x?x.locataire:bl.locataire)+' · '+eur(d)+' · échéance le '+esc(bl.jour)+'</div>'+(x?'<div class="sub">Reçu '+eur(x.recu)+(x.date?' le '+fmtD(x.date):'')+'</div>':'')+(x&&paid(x)?'<div class="tags">'+sentTag(x)+'</div>':'')+'</div>'+
   '<div class="side">'+(x?(s==='paye'?'<button class="btn sm" data-a="quit" data-id="'+x.id+'">Quittance</button>':'')+'<button class="btn sm ghost" data-a="editPay" data-id="'+x.id+'">Modifier</button>':'<button class="btn sm" data-a="pay" data-id="'+b.id+'" data-p="'+p+'" data-l="'+esc(bl.locataire)+'">Encaisser</button>')+'</div></div>';
  }).join('');
 }
 function tiles(){return '<div class="tiles">'+SKINS.map(k=>'<button class="tile'+((S.skin||'clair')===k.id?' sel':'')+'" data-skin="'+k.id+'" data-a="setSkin" data-k="'+k.id+'"><b>'+k.nom+'</b><div class="mini">Loyer de décembre <span class="chip paye">Payé</span><div class="sw"><i style="background:var(--c1)"></i><i style="background:var(--c2)"></i><i style="background:var(--red)"></i></div><span class="pill">Quittance</span></div><p>'+k.d+'</p></button>').join('')+'</div>'}
 function vReglages(){
  const L=S.bailleur;
- return head('Réglages')+installCard()+'<div class="card"><h2>Style de l\'application</h2><p class="sub">Touche un style pour l\'essayer tout de suite.</p>'+tiles()+'</div>'+
+ return head('Réglages')+installCard()+
+ '<div class="card"><h2>Code PIN</h2>'+(S.lock?'<p class="sub">Activé. L\'application se verrouille à l\'ouverture et après une minute en arrière-plan.</p><div class="row"><button class="btn ghost" data-a="pinChange">Changer le code</button><button class="btn danger" data-a="pinOff">Désactiver</button></div>':'<p class="sub">Protège l\'accès à l\'application par un code de 4 à 6 chiffres.</p><button class="btn" data-a="pinOn">Activer le code PIN</button>')+'</div>'+
+ '<div class="card"><h2>Style de l\'application</h2><p class="sub">Touche un style pour l\'essayer tout de suite.</p>'+tiles()+'</div>'+
  '<div class="card"><h2>Bailleur</h2><p class="sub">Ces informations apparaissent sur les quittances.</p><dl><dt>Nom</dt><dd>'+(esc(L.nom)||'<span style="color:var(--red)">À renseigner</span>')+'</dd><dt>Adresse</dt><dd>'+(esc(L.adresse)||'—')+'</dd><dt>Fait à</dt><dd>'+(esc(L.ville)||'—')+'</dd></dl><button class="btn sm ghost" data-a="editBailleur">Modifier</button></div>'+
  '<div class="card"><h2>Exports</h2><p class="sub">Tableaux lisibles dans Excel ou Numbers.</p><div class="row"><button class="btn ghost" data-a="csv">Loyers (CSV)</button><button class="btn ghost" data-a="csvDep">Dépenses (CSV)</button></div></div>'+
  '<div class="card"><h2>Sauvegarde</h2><p class="sub">Les données restent dans ce navigateur, sur ce téléphone. Sauvegarde-les régulièrement : vider le navigateur les efface.</p><div class="row"><button class="btn" data-a="backup">Sauvegarder (fichier)</button><button class="btn ghost" data-a="restore">Restaurer</button></div></div>'+
@@ -410,10 +502,11 @@ function installCard(){
   '<p class="sub">Dans Chrome : menu ⋮ en haut à droite, puis « Ajouter à l\'écran d\'accueil » ou « Installer l\'application ».</p>')+'</div>';
 }
 /* ---------- Fenêtres ---------- */
-function sheet(html){$('#modal').innerHTML='<div class="ov" data-a="closeOv"><div class="sheet" role="dialog" aria-modal="true">'+html+'</div></div>';const f=$('#modal input,#modal select');f&&f.focus({preventScroll:true})}
+function sheet(html){$('#modal').innerHTML='<div class="ov" data-a="closeOv"><div class="sheet" role="dialog" aria-modal="true">'+html+'</div></div>';const f=$('#modal input:not([type=checkbox]),#modal select');f&&f.focus({preventScroll:true})}
 function close(){$('#modal').innerHTML='';if(!S.skin){S.skin='clair';save()}}
 function confirmBox(title,msg,okL,fn){sheet('<h2>'+esc(title)+'</h2><p>'+esc(msg)+'</p><div class="row"><button class="btn danger" id="cOk">'+esc(okL)+'</button><button class="btn ghost" data-a="close">Annuler</button></div>');$('#cOk').onclick=()=>{close();fn()}}
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),3200)}
+function addBtn(label,cls,fn){const r=document.createElement('button');r.type='button';r.className='btn '+cls;r.textContent=label;r.onclick=fn;$('#frm .row').appendChild(r)}
 function form(title,fields,vals,onSave,intro){
  const f=fd=>{const v=vals[fd.k]??'',id='f_'+fd.k;
   if(fd.t==='chk')return '<label class="chk"><input type="checkbox" id="'+id+'"'+(v?' checked':'')+'>'+esc(fd.l)+'</label>';
@@ -437,9 +530,10 @@ function editBien(id){
   if(id)Object.assign(b,o);else{const n={id:uid(),bail:null,historique:[],...o};S.biens.push(n);ui.bien=n.id;ui.tab='biens'}});
 }
 function editBail(id){
- const b=bienOf(id),B=b.bail||{locataire:'',email:'',tel:'',typeBail:'Location vide',debut:today(),fin:'',duree:'',loyer:'',charges:'',jour:1,depot:'',depotVerse:false,depotDate:'',assurance:'',dateRevision:'',notes:''};
+ const b=bienOf(id),B=b.bail||{locataire:'',email:'',tel:'',garant:'',typeBail:'Location vide',debut:today(),fin:'',duree:'',loyer:'',charges:'',jour:1,depot:'',depotVerse:false,depotDate:'',assurance:'',dateRevision:'',notes:''};
  form(b.bail?'Modifier le bail':'Nouveau locataire',[
   {k:'locataire',l:'Nom du locataire',req:1},{k:'tel',l:'Téléphone',t:'tel',half:1},{k:'email',l:'E-mail',t:'email',half:1},
+  {k:'garant',l:'Garant (caution)',h:'Optionnel. S\'il est renseigné, sa signature est suivie sur le contrat.'},
   {k:'typeBail',l:'Type de bail',t:'sel',o:['Location vide','Meublé','Bail mobilité','Colocation','Commercial','Autre']},
   {k:'debut',l:'Début du bail',t:'date',half:1,req:1},{k:'fin',l:'Fin prévue',t:'date',half:1},{k:'duree',l:'Durée / renouvellement'},
   {k:'loyer',l:'Loyer hors charges (€)',t:'number',half:1,req:1},{k:'charges',l:'Charges (€)',t:'number',half:1},
@@ -447,41 +541,112 @@ function editBail(id){
   {k:'depot',l:'Dépôt de garantie (€)',t:'number',half:1},{k:'depotDate',l:'Versé le',t:'date',half:1},{k:'depotVerse',l:'Dépôt de garantie versé',t:'chk'},
   {k:'dateRevision',l:'Date de révision du loyer',t:'date',h:'Optionnel. Par défaut, la date anniversaire du bail.'},
   {k:'assurance',l:'Assurance du locataire valable jusqu\'au',t:'date',h:'Un rappel apparaît 30 jours avant.'},
-  {k:'notes',l:'Notes (garant, état des lieux…)',t:'area'}],B,o=>{o.jour=Math.min(31,Math.max(1,Math.round(num(o.jour))||1));b.bail=o});
+  {k:'notes',l:'Notes',t:'area'}],B,o=>{o.jour=Math.min(31,Math.max(1,Math.round(num(o.jour))||1));o.docs=B.docs||{};b.bail=o});
+}
+function editCredit(id){
+ const b=bienOf(id),c=b.credit||{montant:'',taux:'',duree:'',debut:'',assurance:'',mensualite:'',banque:''};
+ form(b.credit?'Modifier le crédit':'Nouveau crédit',[{k:'banque',l:'Banque'},{k:'montant',l:'Montant emprunté (€)',t:'number',req:1},{k:'taux',l:'Taux annuel (%)',t:'number',half:1,req:1},{k:'duree',l:'Durée (mois)',t:'number',half:1,req:1,h:'Ex. : 240 pour 20 ans'},
+  {k:'debut',l:'Date de la 1re échéance',t:'date',req:1},{k:'assurance',l:'Assurance emprunteur (€/mois)',t:'number'},
+  {k:'mensualite',l:'Mensualité hors assurance (€)',t:'number',h:'Laisse vide pour la calculer. Renseigne-la si ton tableau d\'amortissement donne un autre montant.'}],c,o=>{b.credit=o;LC.delete(b.id)},
+  'Les échéances sont calculées automatiquement (prêt à mensualités constantes) et comptées dans les statistiques.');
+}
+function docForm(id,k,hi){
+ const b=bienOf(id),B=hi!=null?b.historique[+hi]:b.bail;if(!B)return;B.docs=B.docs||{};const d=B.docs[k]||{},l=DOCS.find(x=>x[0]===k)[1];
+ const v={...d,na:d.na!=null?d.na:(k==='inv'&&B.typeBail!=='Meublé')};
+ const fl=[{k:'date',l:'Date de signature',t:'date'},{k:'b',l:'Signé par le bailleur',t:'chk'},{k:'l',l:'Signé par le locataire'+(B.typeBail==='Colocation'?' (tous les colocataires)':''),t:'chk'}];
+ if(k==='contrat'&&B.garant)fl.push({k:'g',l:'Signé par le garant ('+B.garant+')',t:'chk'});
+ fl.push({k:'na',l:'Non concerné par ce bail',t:'chk'},{k:'notes',l:'Notes',t:'area',h:'Ex. : réserves, pièces jointes, lieu de rangement de l\'original.'});
+ form(l+' · '+B.locataire,fl,v,o=>{B.docs[k]=o});
 }
 function endBail(id){
  const b=bienOf(id),B=b.bail;
  form('Terminer le bail de '+B.locataire,[{k:'fin',l:'Date de fin effective',t:'date',req:1},{k:'rest',l:'Dépôt restitué (€)',t:'number',half:1},{k:'retenues',l:'Retenues (€)',t:'number',half:1},{k:'motif',l:'Motif des retenues',t:'area'},{k:'restDate',l:'Date de restitution',t:'date',h:'Laisse vide si le dépôt n\'est pas encore rendu : un rappel restera affiché.'}],
   {fin:today(),rest:B.depotVerse?B.depot:'',retenues:'',motif:'',restDate:''},o=>{b.historique.unshift({...B,...o});b.bail=null},
-  'Le locataire passe dans l\'historique. Ses loyers et quittances restent consultables.');
+  'Le locataire passe dans l\'historique. Ses loyers et quittances restent consultables. Pense à suivre l\'état des lieux de sortie dans sa fiche.');
 }
 function hist(id,i){
  const b=bienOf(id),x=b.historique[+i];if(!x)return;
  sheet('<h2>'+esc(x.locataire)+'</h2><p class="sub">'+esc(b.nom)+'</p><dl><dt>Période</dt><dd>'+fmtD(x.debut)+' au '+fmtD(x.fin)+'</dd><dt>Type de bail</dt><dd>'+esc(x.typeBail)+'</dd><dt>Loyer + charges</dt><dd class="nw">'+eur(x.loyer)+' + '+eur(x.charges)+'</dd>'+(x.tel?'<dt>Téléphone</dt><dd>'+esc(x.tel)+'</dd>':'')+(x.email?'<dt>E-mail</dt><dd>'+esc(x.email)+'</dd>':'')+
  '<dt>Dépôt de garantie</dt><dd>'+eur(x.depot)+(x.depotVerse?'':' (non versé)')+'</dd><dt>Restitué</dt><dd>'+(x.restDate?eur(x.rest)+' le '+fmtD(x.restDate):'<span style="color:var(--red)">Pas encore</span>')+'</dd><dt>Retenues</dt><dd>'+(num(x.retenues)?eur(x.retenues)+(x.motif?' · '+esc(x.motif):''):'Aucune')+'</dd></dl>'+
  (x.depotVerse&&x.restDate&&Math.abs(num(x.rest)+num(x.retenues)-num(x.depot))>0.01?'<p class="warn">Restitué + retenues ('+eur(num(x.rest)+num(x.retenues))+') ne correspond pas au dépôt ('+eur(x.depot)+').</p>':'')+
- '<div class="row"><button class="btn" id="hEd">Restitution du dépôt</button><button class="btn danger" id="hDel">Retirer</button><button class="btn ghost" data-a="close">Fermer</button></div>');
+ '<h3 class="h3">Documents et signatures</h3>'+docRows(b,x,i)+
+ '<div class="row" style="margin-top:12px"><button class="btn" id="hEd">Restitution du dépôt</button><button class="btn danger" id="hDel">Retirer</button><button class="btn ghost" data-a="close">Fermer</button></div>');
  $('#hEd').onclick=()=>form('Restitution du dépôt',[{k:'rest',l:'Montant restitué (€)',t:'number',half:1},{k:'retenues',l:'Retenues (€)',t:'number',half:1},{k:'motif',l:'Motif des retenues',t:'area'},{k:'restDate',l:'Date de restitution',t:'date'}],x,o=>Object.assign(x,o),'Dépôt versé : '+eur(x.depot));
  $('#hDel').onclick=()=>confirmBox('Retirer '+x.locataire+' de l\'historique ?','Ses loyers enregistrés sont conservés.','Retirer',()=>{b.historique.splice(+i,1);save();render()});
 }
-function payForm(bid,p,x,loc){
+function nextFree(bid,p){let q=shiftP(p,1);while(payOf(bid,q))q=shiftP(q,1);return q}
+function payForm(bid,p,x,loc,pre){
  const b=bienOf(bid),bl=bailAt(b,p)||b.bail||{};
- const v=x?{...x}:{periode:p,loyer:bl.loyer,charges:bl.charges,recu:num(bl.loyer)+num(bl.charges),date:today()};
+ const v=x?{...x}:pre||{periode:p,loyer:bl.loyer,charges:bl.charges,recu:num(bl.loyer)+num(bl.charges),date:today()};
  form((x?'Modifier':'Encaisser')+' · '+b.nom,[{k:'periode',l:'Mois concerné',t:'month',req:1},{k:'loyer',l:'Loyer hors charges (€)',t:'number',half:1,req:1},{k:'charges',l:'Charges (€)',t:'number',half:1},{k:'recu',l:'Montant reçu (€)',t:'number',half:1,req:1},{k:'date',l:'Date de paiement',t:'date',half:1,req:1}],v,o=>{
   o.charges=num(o.charges);const dup=S.paiements.find(y=>y.bienId===bid&&y.periode===o.periode&&(!x||y.id!==x.id));
   if(dup){Object.assign(dup,o);if(x)S.paiements=S.paiements.filter(y=>y.id!==x.id)}
   else if(x)Object.assign(x,o);else{const bb=bailAt(b,o.periode)||bl;S.paiements.push({id:uid(),bienId:bid,locataire:loc||bb.locataire||'',...o})}
- });
- if(x){const r=document.createElement('button');r.type='button';r.className='btn danger';r.textContent='Supprimer';r.onclick=()=>confirmBox('Supprimer cet encaissement ?','Le loyer de '+perL(x.periode)+' redeviendra non payé.','Supprimer',()=>{S.paiements=S.paiements.filter(y=>y.id!==x.id);save();render()});$('#frm .row').appendChild(r)}
+ },pre?'Copie de '+perL(pre.from)+'. Vérifie le mois et la date avant d\'enregistrer.':'');
+ if(x){addBtn('Dupliquer','ghost',()=>{const q=nextFree(bid,x.periode);payForm(bid,q,null,x.locataire,{periode:q,loyer:x.loyer,charges:x.charges,recu:x.recu,date:addMonth(x.date),from:x.periode})});
+  addBtn('Supprimer','danger',()=>confirmBox('Supprimer cet encaissement ?','Le loyer de '+perL(x.periode)+' redeviendra non payé.','Supprimer',()=>{S.paiements=S.paiements.filter(y=>y.id!==x.id);save();render()}))}
 }
-function depForm(bid,x){
- const v=x?{...x}:{date:today(),cat:'Travaux',libelle:'',montant:''};
- form((x?'Modifier la dépense':'Nouvelle dépense')+' · '+bienOf(bid).nom,[{k:'date',l:'Date',t:'date',half:1,req:1},{k:'montant',l:'Montant (€)',t:'number',half:1,req:1},{k:'cat',l:'Catégorie',t:'sel',o:CATS},{k:'libelle',l:'Libellé',h:'Ex. : remplacement de la chaudière'}],v,o=>{
-  if(x)Object.assign(x,o);else S.depenses.push({id:uid(),bienId:bid,...o})});
- if(x){const r=document.createElement('button');r.type='button';r.className='btn danger';r.textContent='Supprimer';r.onclick=()=>confirmBox('Supprimer cette dépense ?',(x.libelle||x.cat)+' · '+eur(x.montant),'Supprimer',()=>{S.depenses=S.depenses.filter(y=>y.id!==x.id);save();render()});$('#frm .row').appendChild(r)}
+function depForm(bid,x,pre){
+ const b=bienOf(bid),v=x?{...x}:pre||{date:today(),cat:'Travaux',libelle:'',montant:''};
+ form((x?'Modifier la dépense':'Nouvelle dépense')+' · '+b.nom,[{k:'date',l:'Date',t:'date',half:1,req:1},{k:'montant',l:'Montant (€)',t:'number',half:1,req:1},{k:'cat',l:'Catégorie',t:'sel',o:CATS,
+  h:loan(b)?'Ce bien a un crédit renseigné : ses échéances sont déjà comptées. « Échéance de crédit » serait ignorée. « Provision » = argent remis de ta poche, hors dépenses.':'« Provision sur échéance de crédit » = argent remis de ta poche pour couvrir l\'échéance. Il n\'est pas compté comme une dépense.'},{k:'libelle',l:'Libellé',h:'Ex. : remplacement de la chaudière'}],v,o=>{
+  if(x)Object.assign(x,o);else S.depenses.push({id:uid(),bienId:bid,...o})},pre?'Copie d\'une dépense existante. Vérifie la date avant d\'enregistrer.':'');
+ if(x){addBtn('Dupliquer','ghost',()=>depForm(bid,null,{date:addMonth(x.date),cat:x.cat,libelle:x.libelle,montant:x.montant}));
+  addBtn('Supprimer','danger',()=>confirmBox('Supprimer cette dépense ?',(x.libelle||x.cat)+' · '+eur(x.montant),'Supprimer',()=>{S.depenses=S.depenses.filter(y=>y.id!==x.id);save();render()}))}
 }
 function skinSheet(first){
  sheet('<h2>'+(first?'Choisis ton style':'Style de l\'application')+'</h2><p class="sub">Huit propositions. Touche-en une pour l\'appliquer, tu pourras changer plus tard dans Réglages.</p><div id="tl">'+tiles()+'</div><button class="btn full" data-a="close">Valider</button>');
+}
+
+/* ---------- Code PIN ---------- */
+async function sha(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return 'f'+(h>>>0).toString(16)}}
+const rnd=(n,al)=>{const a=new Uint32Array(n);try{crypto.getRandomValues(a)}catch(e){for(let i=0;i<n;i++)a[i]=Math.random()*4e9}return [...a].map(x=>al[x%al.length]).join('')};
+const normRec=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const lockEl=()=>$('#lock');
+function hideLock(){const el=lockEl();el.classList.add('hide');el.innerHTML='';el.onclick=null}
+function pinPad({title,sub,len,cancel,forgot,onDone}){
+ const el=lockEl();el.classList.remove('hide');let v='',msg=sub||'',busy=false;
+ const max=len||6;
+ const draw=(shake)=>{el.innerHTML='<div class="lockbox'+(shake?' shake':'')+'"><svg class="lockic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h1>'+esc(title)+'</h1><p class="sub">'+esc(msg)+'</p><div class="dots">'+Array.from({length:max},(_,i)=>'<i class="'+(i<v.length?'on':'')+'"></i>').join('')+'</div><div class="keys">'+
+  [1,2,3,4,5,6,7,8,9].map(n=>'<button data-n="'+n+'">'+n+'</button>').join('')+(cancel?'<button data-x="c" class="txt">Annuler</button>':'<span></span>')+'<button data-n="0">0</button><button data-x="d" class="txt" aria-label="Effacer">⌫</button></div>'+
+  (!len?'<button class="btn full" data-x="ok">Valider</button>':'')+(forgot?'<button class="linkbtn" data-x="f">Code oublié ?</button>':'')+'</div>'};
+ const submit=async()=>{if(busy)return;busy=true;const r=await onDone(v);busy=false;if(r===true){hideLock();return}if(r==='keep')return;if(typeof r==='string'){v='';msg=r;draw(true)}};
+ const press=k=>{if(k==='d')v=v.slice(0,-1);else if(k==='c'){hideLock();return}else if(k==='f'){recover();return}else if(k==='ok'){submit();return}else if(v.length<max)v+=k;draw();if(len&&v.length===len)submit()};
+ el.onclick=e=>{const t=e.target.closest('button');if(!t)return;press(t.dataset.n??t.dataset.x)};
+ el._key=e=>{if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==='Backspace')press('d');else if(e.key==='Enter'&&!len)press('ok')};
+ draw();
+}
+function unlock(){
+ pinPad({title:'Gestion locative',sub:'Saisis ton code',len:S.lock.len,forgot:true,onDone:async v=>{
+  if(Date.now()<pinWait)return 'Trop d\'essais. Réessaie dans '+Math.ceil((pinWait-Date.now())/1000)+' s.';
+  if(await sha(S.lock.salt+v)===S.lock.h){pinFails=0;locked=false;render();return true}
+  if(++pinFails>=5){pinFails=0;pinWait=Date.now()+30000;return 'Trop d\'essais. Patiente 30 secondes.'}
+  return 'Code incorrect'}});
+}
+function recover(){
+ const el=lockEl();
+ el.innerHTML='<div class="lockbox"><h1>Code oublié</h1><p class="sub">Saisis le code de secours noté lors de l\'activation. Il retire le code PIN sans toucher à tes données.</p><input id="recIn" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX" style="text-align:center;letter-spacing:2px;margin:14px 0"><p class="sub" id="recErr" style="color:var(--red)"></p><button class="btn full" data-r="ok">Valider</button><button class="linkbtn" data-r="back">Retour</button></div>';
+ el.onclick=async e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.r==='back'){unlock();return}
+  if(await sha(S.lock.salt+normRec($('#recIn').value))===S.lock.rh){delete S.lock;save();locked=false;hideLock();render();toast('Code PIN retiré. Tu peux en définir un nouveau dans Réglages.')}
+  else $('#recErr').textContent='Code de secours incorrect.'};
+ el._key=null;$('#recIn').focus();
+}
+function setPin(){
+ pinPad({title:'Nouveau code',sub:'Choisis 4 à 6 chiffres, puis Valider',cancel:true,onDone:v=>{
+  if(v.length<4)return 'Au moins 4 chiffres';const first=v;
+  pinPad({title:'Confirme le code',sub:'Saisis-le une seconde fois',len:v.length,cancel:true,onDone:async w=>{
+   if(w!==first){setTimeout(setPin,0);return 'keep'}
+   const salt=rnd(16,'abcdefghijklmnopqrstuvwxyz0123456789'),rec=rnd(8,'ABCDEFGHJKLMNPQRSTUVWXYZ23456789');
+   S.lock={len:w.length,salt,h:await sha(salt+w),rh:await sha(salt+rec)};save();render();
+   const el=lockEl();el.innerHTML='<div class="lockbox"><h1>Code activé</h1><p class="sub">Note ce code de secours en lieu sûr. Il permet de retirer le code PIN si tu l\'oublies.</p><div class="reccode">'+rec.slice(0,4)+'-'+rec.slice(4)+'</div><button class="btn full" data-r="done">C\'est noté</button></div>';
+   el.onclick=e=>{if(e.target.closest('[data-r=done]')){hideLock();toast('Code PIN activé')}};el._key=null;
+   return 'keep'}});
+  return 'keep'}});
+}
+function verifyPin(then){
+ pinPad({title:'Code actuel',sub:'Saisis ton code actuel',len:S.lock.len,cancel:true,onDone:async v=>{
+  if(await sha(S.lock.salt+v)!==S.lock.h)return 'Code incorrect';return then()}});
 }
 
 /* ---------- Quittance ---------- */
@@ -491,12 +656,14 @@ function quit(id){
  const x=S.paiements.find(y=>y.id===id);if(!x)return;const{b,L,du}=quitData(x);
  if(!L.nom){sheet('<h2>Bailleur manquant</h2><p>Renseigne ton nom et ton adresse avant de générer une quittance.</p><div class="row"><button class="btn" data-a="goBailleur">Renseigner</button><button class="btn ghost" data-a="close">Plus tard</button></div>');return}
  loadPdf().catch(()=>{});
+ const sentL=()=>x.envoyee?'✓ Envoyée le '+fmtD(x.envoyee)+' · annuler':'Marquer comme envoyée';
  sheet('<h2>Quittance de '+perL(x.periode)+'</h2><div class="paper"><h3>Quittance de loyer</h3><div>Période '+range(x.periode)+'</div><div class="cols"><div><b>Bailleur</b><br>'+esc(L.nom)+'<br>'+esc(L.adresse).replace(/\n/g,'<br>')+'</div><div><b>Locataire</b><br>'+esc(x.locataire)+'</div></div><div><b>Logement</b><br>'+esc(b.nom||'')+(b.adresse?'<br>'+esc(b.adresse):'')+'</div>'+
  '<table><tr><td>Loyer hors charges</td><td>'+eur(x.loyer)+'</td></tr><tr><td>Provision pour charges</td><td>'+eur(x.charges)+'</td></tr><tr class="tot"><td>Total réglé</td><td>'+eur(du)+'</td></tr></table>'+
  '<p>'+esc(declar(x,L))+'</p><p>Paiement reçu le '+fmtD(x.date)+'.<br>Fait à '+esc(L.ville||'…')+', le '+fmtD(x.date)+'.</p></div>'+
- '<div class="row"><button class="btn" id="qPdf">Télécharger le PDF</button><button class="btn ghost" id="qCopy">Copier le texte</button><button class="btn ghost" data-a="close">Fermer</button></div>');
- $('#qPdf').onclick=async()=>{try{const buf=await pdf(x);dl('quittance-'+x.periode+'-'+slug(x.locataire)+'.pdf',buf)}catch(e){toast('Impossible de créer le PDF. Vérifie ta connexion.')}};
+ '<div class="row"><button class="btn" id="qPdf">Télécharger le PDF</button><button class="btn ghost" id="qCopy">Copier le texte</button></div><div class="row" style="margin-top:8px"><button class="btn ghost" id="qSent">'+sentL()+'</button><button class="btn ghost" data-a="close">Fermer</button></div>');
+ $('#qPdf').onclick=async()=>{try{const buf=await pdf(x);await dl('quittance-'+x.periode+'-'+slug(x.locataire)+'.pdf',buf);if(!x.envoyee)setTimeout(()=>toast('Une fois envoyée, touche « Marquer comme envoyée ».'),1200)}catch(e){toast('Impossible de créer le PDF. Vérifie ta connexion.')}};
  $('#qCopy').onclick=async()=>{try{await navigator.clipboard.writeText(quitText(x));toast('Texte copié')}catch(e){toast('Copie refusée par le navigateur')}};
+ $('#qSent').onclick=()=>{x.envoyee=x.envoyee?'':today();save();render();$('#qSent').textContent=sentL()};
 }
 function quitText(x){const{b,L,du}=quitData(x);return['QUITTANCE DE LOYER','Période '+range(x.periode),'','Bailleur : '+L.nom+', '+L.adresse.replace(/\n/g,', '),'Locataire : '+x.locataire,'Logement : '+(b.nom||'')+(b.adresse?', '+b.adresse:''),'','Loyer hors charges : '+eur(x.loyer),'Provision pour charges : '+eur(x.charges),'Total réglé : '+eur(du),'',declar(x,L),'','Paiement reçu le '+fmtD(x.date)+'.','Fait à '+(L.ville||'')+', le '+fmtD(x.date)+'.'].join('\n')}
 let pdfP=null;
@@ -533,8 +700,8 @@ async function dl(name,data){
 const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',n2=v=>num(v).toFixed(2).replace('.',',');
 const toCsv=rows=>'﻿'+rows.map(r=>r.map(q).join(';')).join('\r\n');
 function csv(){
- const rows=[['Bien','Adresse','Locataire','Période','Loyer HC','Charges','Total dû','Reçu','Date de paiement','Statut']];
- [...S.paiements].sort((a,b)=>a.periode.localeCompare(b.periode)).forEach(x=>{const b=bienOf(x.bienId)||{};rows.push([b.nom,b.adresse,x.locataire,x.periode,n2(x.loyer),n2(x.charges),n2(due(x)),n2(x.recu),fmtD(x.date),num(x.recu)>=due(x)?'Payé':'Partiel'])});
+ const rows=[['Bien','Adresse','Locataire','Période','Loyer HC','Charges','Total dû','Reçu','Date de paiement','Statut','Quittance envoyée le']];
+ [...S.paiements].sort((a,b)=>a.periode.localeCompare(b.periode)).forEach(x=>{const b=bienOf(x.bienId)||{};rows.push([b.nom,b.adresse,x.locataire,x.periode,n2(x.loyer),n2(x.charges),n2(due(x)),n2(x.recu),fmtD(x.date),paid(x)?'Payé':'Partiel',fmtD(x.envoyee)])});
  dl('loyers-'+today()+'.csv',toCsv(rows));
 }
 function csvDep(){
@@ -545,41 +712,50 @@ function csvDep(){
 function restore(file){
  const r=new FileReader();r.onload=()=>{let d;try{d=JSON.parse(r.result)}catch(e){toast('Fichier illisible');return}
   if(!d||!Array.isArray(d.biens)||!Array.isArray(d.paiements)){toast('Ce fichier n\'est pas une sauvegarde valide');return}
-  confirmBox('Restaurer la sauvegarde ?','Les données actuelles seront remplacées par '+d.biens.length+' bien(s) et '+d.paiements.length+' loyer(s).','Restaurer',()=>{const sk=S.skin;S=migrate({...d,ex:false});S.skin=S.skin||sk;save();ui.bien=null;render();toast('Sauvegarde restaurée')})};
+  confirmBox('Restaurer la sauvegarde ?','Les données actuelles seront remplacées par '+d.biens.length+' bien(s) et '+d.paiements.length+' loyer(s). Ton code PIN actuel est conservé.','Restaurer',()=>{const sk=S.skin,lk=S.lock;S=migrate({...d,ex:false});S.skin=S.skin||sk;S.lock=lk;if(!lk)delete S.lock;LC.clear();save();ui.bien=null;render();toast('Sauvegarde restaurée')})};
  r.readAsText(file);
 }
 
 /* ---------- Actions ---------- */
 const A={
- clearEx:()=>confirmBox('Effacer les exemples ?','Tu repars d\'une application vide.','Effacer',()=>{S=blank();save();ui.bien=null;render()}),
+ clearEx:()=>confirmBox('Effacer les exemples ?','Tu repars d\'une application vide.','Effacer',()=>{S=blank();if(!S.lock)delete S.lock;LC.clear();save();ui.bien=null;render()}),
  skins:()=>skinSheet(false),
  setSkin:e=>{S.skin=e.dataset.k;save();render();const t=$('#tl');if(t)t.innerHTML=tiles()},
  addBien:()=>editBien(null),
  openBien:e=>{ui.bien=e.dataset.id;ui.tab='biens';ui.allDep=ui.allPay=false;render();scrollTo(0,0)},
  backList:()=>{ui.bien=null;render()},
  editBien:e=>editBien(e.dataset.id),
- delBien:e=>{const b=bienOf(e.dataset.id);confirmBox('Supprimer « '+b.nom+' » ?','Le bien, ses baux, ses loyers et ses dépenses seront supprimés.','Supprimer',()=>{S.biens=S.biens.filter(x=>x.id!==b.id);S.paiements=S.paiements.filter(x=>x.bienId!==b.id);S.depenses=S.depenses.filter(x=>x.bienId!==b.id);ui.bien=null;save();render()})},
+ delBien:e=>{const b=bienOf(e.dataset.id);confirmBox('Supprimer « '+b.nom+' » ?','Le bien, ses baux, son crédit, ses loyers et ses dépenses seront supprimés.','Supprimer',()=>{S.biens=S.biens.filter(x=>x.id!==b.id);S.paiements=S.paiements.filter(x=>x.bienId!==b.id);S.depenses=S.depenses.filter(x=>x.bienId!==b.id);ui.bien=null;save();render()})},
  editBail:e=>editBail(e.dataset.id),endBail:e=>endBail(e.dataset.id),hist:e=>hist(e.dataset.id,e.dataset.i),
+ editCredit:e=>editCredit(e.dataset.id),
+ delCredit:e=>{const b=bienOf(e.dataset.id);confirmBox('Supprimer le crédit ?','Les échéances ne seront plus comptées dans les statistiques de « '+b.nom+' ».','Supprimer',()=>{delete b.credit;LC.delete(b.id);save();render()})},
+ addProv:e=>depForm(e.dataset.id,null,{date:today(),cat:CAT_PROV,libelle:'Virement pour couvrir l\'échéance',montant:+e.dataset.v||''}),
+ doc:e=>docForm(e.dataset.id,e.dataset.k,e.dataset.h),
  pay:e=>payForm(e.dataset.id,e.dataset.p,null,e.dataset.l),editPay:e=>{const x=S.paiements.find(y=>y.id===e.dataset.id);x&&payForm(x.bienId,x.periode,x)},
  addDep:e=>depForm(e.dataset.id),editDep:e=>{const x=S.depenses.find(y=>y.id===e.dataset.id);x&&depForm(x.bienId,x)},
  allDep:()=>{ui.allDep=true;render()},allPay:()=>{ui.allPay=true;render()},
  quit:e=>quit(e.dataset.id),prevM:()=>{ui.p=shiftP(ui.p,-1);render()},nextM:()=>{ui.p=shiftP(ui.p,1);render()},
  prevY:()=>{ui.y--;render()},nextY:()=>{ui.y++;render()},
  done:e=>{S.done[e.dataset.k]=today();save();render();toast('Rappel retiré')},
- remGo:e=>{const id=e.dataset.id,a=e.dataset.act;ui.bien=id;ui.tab='biens';render();scrollTo(0,0);if(a==='bail')editBail(id);else if(a.startsWith('hist'))hist(id,a.slice(4))},
+ remGo:e=>{const id=e.dataset.id,a=e.dataset.act;ui.bien=id;ui.tab='biens';render();scrollTo(0,0);
+  if(a==='bail')editBail(id);else if(a.startsWith('hist'))hist(id,a.slice(4));else if(a.startsWith('doc-'))docForm(id,a.slice(4));else if(a.startsWith('hdoc-'))docForm(id,'edls',a.slice(5))},
  editBailleur:()=>form('Bailleur',[{k:'nom',l:'Nom et prénom (ou société)',req:1},{k:'adresse',l:'Adresse',t:'area'},{k:'ville',l:'Ville de signature (« Fait à »)'}],S.bailleur,o=>{S.bailleur=o}),
  goBailleur:()=>{close();ui.tab='reglages';render();A.editBailleur()},
+ pinOn:()=>setPin(),
+ pinChange:()=>verifyPin(()=>{setTimeout(setPin,0);return 'keep'}),
+ pinOff:()=>verifyPin(()=>{delete S.lock;save();render();toast('Code PIN désactivé');return true}),
  csv,csvDep,backup:()=>dl('gestion-locative-sauvegarde-'+today()+'.json',JSON.stringify(S,null,1)),restore:()=>$('#fileIn').click(),
- wipe:()=>confirmBox('Tout effacer ?','Cette action est définitive. Fais une sauvegarde avant si besoin.','Tout effacer',()=>{S=blank();save();ui.bien=null;render()}),
+ wipe:()=>confirmBox('Tout effacer ?','Cette action est définitive. Fais une sauvegarde avant si besoin. Le code PIN et le style sont conservés.','Tout effacer',()=>{S=blank();if(!S.lock)delete S.lock;LC.clear();save();ui.bien=null;render()}),
  install:async()=>{if(!instEvt)return;instEvt.prompt();try{await instEvt.userChoice}catch(e){}instEvt=null;render()},
  close
 };
 function showTip(c){
  const st=yearStats(ui.y),M=st.months[+c.dataset.i];
  document.querySelectorAll('.col.on').forEach(x=>x.classList.remove('on'));c.classList.add('on');
- const t=$('#tip');if(t)t.textContent=perL(M.p).replace(/^./,s=>s.toUpperCase())+' · encaissé '+eur(M.rev)+' · dépenses '+eur(M.dep);
+ const t=$('#tip');if(t)t.textContent=perL(M.p).replace(/^./,s=>s.toUpperCase())+' · encaissé '+eur(M.rev)+' · dépenses '+eur(M.dep)+' · crédit '+eur(M.cred);
 }
 document.addEventListener('click',ev=>{
+ if(!lockEl().classList.contains('hide'))return;
  const nb=ev.target.closest('nav [data-tab]');if(nb){ui.tab=nb.dataset.tab;ui.bien=null;render();scrollTo(0,0);return}
  const c=ev.target.closest('.col');if(c){showTip(c);return}
  const e=ev.target.closest('[data-a]');if(!e)return;
@@ -587,11 +763,18 @@ document.addEventListener('click',ev=>{
  const f=A[e.dataset.a];f&&f(e,ev);
 });
 document.addEventListener('pointerover',ev=>{const c=ev.target.closest&&ev.target.closest('.col');if(c&&ev.pointerType==='mouse')showTip(c)});
-document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('#modal').innerHTML)close();if((ev.key==='Enter'||ev.key===' ')&&ev.target.classList?.contains('col')){ev.preventDefault();showTip(ev.target)}});
+document.addEventListener('keydown',ev=>{
+ const el=lockEl();if(!el.classList.contains('hide')){if(el._key&&ev.target.tagName!=='INPUT'){el._key(ev);ev.preventDefault()}return}
+ if(ev.key==='Escape'&&$('#modal').innerHTML)close();if((ev.key==='Enter'||ev.key===' ')&&ev.target.classList?.contains('col')){ev.preventDefault();showTip(ev.target)}});
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){hiddenAt=Date.now();return}
+ if(S.lock&&!locked&&hiddenAt&&Date.now()-hiddenAt>60000){locked=true;close();unlock()}
+});
 $('#fileIn').addEventListener('change',ev=>{const f=ev.target.files[0];if(f)restore(f);ev.target.value=''});
 
-load();render();
+load();ui.tab='accueil';render();
 if(!S.skin)skinSheet(true);
+if(S.lock){locked=true;unlock()}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;if(ui.tab==='reglages')render()});
