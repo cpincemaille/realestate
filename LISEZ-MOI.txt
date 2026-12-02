@@ -1,0 +1,8 @@
+GESTION LOCATIVE - installation
+
+1. Mettre en ligne ce dossier (ex. : glisser le fichier ZIP sur app.netlify.com/drop, avec un compte Netlify pour garder le site).
+2. Ouvrir l'adresse obtenue sur le téléphone :
+   - iPhone : dans Safari, bouton Partager, puis « Sur l'écran d'accueil ».
+   - Android : dans Chrome, menu ⋮, puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».
+3. Les données restent sur le téléphone. Faire une sauvegarde régulière (Réglages > Sauvegarder).
+Pour mettre à jour l'application : déposer la nouvelle version au même endroit. Les données ne sont pas touchées.
