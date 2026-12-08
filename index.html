@@ -179,6 +179,9 @@ textarea{min-height:80px;resize:vertical}
 .dico.ok{background:var(--ink);border-color:var(--ink);color:var(--card)}.dico.part{border-color:var(--red);color:var(--red)}.dico.todo{border-color:var(--red);border-style:dashed}
 .chip.dok{background:var(--ink);color:var(--card)}.chip.dpart{border:1.5px solid var(--red);color:var(--red);background:transparent}.chip.dtodo{background:var(--red);color:#fff}
 @media(max-width:420px){.docrow .chip{display:none}}
+.kpis .wide{grid-column:1/-1}.kpis .wide span+b+span{margin-top:2px}
+.bigv{margin:6px 0 4px}.bigv span{font-size:14px;color:var(--mute)}.bigv b{display:block;font:var(--fw) 34px/1.1 var(--fh);margin:2px 0 6px}
+.chip.dep{border:1.5px solid var(--line);background:transparent}
 .month-box{background:var(--soft);border-radius:min(var(--r),14px);padding:10px 12px;margin:6px 0 12px}
 .month-box .yield{margin-top:4px}
 .scroll{overflow-x:auto}
@@ -288,6 +291,9 @@ const covers=(bl,p)=>(!bl.debut||bl.debut<=p+'-'+pad(lastDay(p)))&&(!bl.fin||bl.
 const bailAt=(b,p)=>bails(b).find(bl=>covers(bl,p));
 const payOf=(bid,p)=>S.paiements.find(x=>x.bienId===bid&&x.periode===p);
 const due=x=>num(x.loyer)+num(x.charges);
+function depots(b){const out=[];const B=b.bail;if(B&&B.depotVerse&&num(B.depot)>0)out.push({who:B.locataire,amt:num(B.depot),date:B.depotDate,cur:true});
+ (b.historique||[]).forEach((x,i)=>{if(x.depotVerse&&num(x.depot)>0&&!x.restDate)out.push({who:x.locataire,amt:num(x.depot),date:x.depotDate,cur:false,i})});return out}
+const depHeld=b=>depots(b).reduce((a,d)=>a+d.amt,0);
 const paid=x=>!!x&&num(x.recu)>=due(x);
 function statut(b,p,bl){
  const x=payOf(b.id,p);
@@ -304,13 +310,21 @@ const sentTag=x=>paid(x)?(x.envoyee?'<span class="chip sent">✓ Quittance envoy
 const LC=new Map();
 function loan(b){
  const c=b&&b.credit;if(!c||!num(c.montant)||!num(c.duree)||!c.debut)return null;
- const P=num(c.montant),n=Math.round(num(c.duree)),r=num(c.taux)/1200,M=num(c.mensualite)||(r?P*r/(1-Math.pow(1+r,-n)):P/n),k=[P,n,r,M,c.debut,num(c.assurance)].join('|');
+ const P=num(c.montant),n=Math.round(num(c.duree)),r=num(c.taux)/1200,M=num(c.mensualite)||(r?P*r/(1-Math.pow(1+r,-n)):P/n);
+ const rs=c.reportDebut?c.reportDebut.slice(0,7):'',rm=Math.max(0,Math.round(num(c.reportMois))),re=rs&&rm?shiftP(rs,rm-1):'',part=String(c.reportType||'').startsWith('Report partiel');
+ const k=[P,n,r,M,c.debut,num(c.assurance),rs,rm,part,num(c.mensualiteApres)].join('|');
  const hit=LC.get(b.id);if(hit&&hit.k===k)return hit;
- const rows={};let rem=P,p=c.debut.slice(0,7),tot=0;
- for(let i=0;i<n&&rem>0.005;i++){const it=rem*r,cap=Math.min(rem,M-it);rem-=cap;tot+=it;rows[p]={it,cap,crd:Math.max(0,rem)};p=shiftP(p,1)}
- const L={k,P,M,ass:num(c.assurance),rows,first:c.debut.slice(0,7),last:shiftP(p,-1),tot};LC.set(b.id,L);return L;
+ const rows={};let rem=P,p=c.debut.slice(0,7),tot=0,done=0,Mc=M,M2=0,capi=0,guard=0;
+ while(done<n&&rem>0.005&&guard++<1200){
+  const it=rem*r;
+  if(re&&p>=rs&&p<=re){
+   if(part){tot+=it;rows[p]={pay:it,it,cap:0,crd:rem,rep:true}}else{rem+=it;capi+=it;rows[p]={pay:0,it:0,cap:0,crd:rem,rep:true}}
+   if(p===re){const left=n-done;M2=num(c.mensualiteApres)||(r?rem*r/(1-Math.pow(1+r,-left)):rem/left);Mc=M2}
+  }else{const cap=Math.min(rem,Mc-it);rem-=cap;tot+=it;done++;rows[p]={pay:cap+it,it,cap,crd:Math.max(0,rem)}}
+  p=shiftP(p,1)}
+ const L={k,P,M,M2,ass:num(c.assurance),rows,first:c.debut.slice(0,7),last:shiftP(p,-1),tot,capi,rs,re,part};LC.set(b.id,L);return L;
 }
-const loanAt=(L,p)=>{const r=L&&L.rows[p];return r?{ech:L.M+L.ass,it:r.it,cap:r.cap,ass:L.ass}:null};
+const loanAt=(L,p)=>{const r=L&&L.rows[p];return r?{ech:r.pay+L.ass,it:r.it,cap:r.cap,ass:L.ass,rep:!!r.rep}:null};
 const crdAt=(L,p)=>!L?0:p<L.first?L.P:p>=L.last?0:L.rows[p].crd;
 
 function yearStats(Y,onlyB){
@@ -392,7 +406,7 @@ function vBilan(){
  let h=head('Bilan',S.biens.length+' bien'+(S.biens.length>1?'s':'')+' en gestion','<button class="btn sm ghost" data-a="skins">Style</button>');
  h+='<div class="stepper"><button data-a="prevY" aria-label="Année précédente">‹</button><strong>'+Y+(isCur?' (en cours)':'')+'</strong><button data-a="nextY" aria-label="Année suivante">›</button></div>';
  h+='<div class="card hero" style="margin-top:12px"><span>Cash-flow '+Y+'</span><b class="'+(st.cf<0?'neg':'')+'">'+eur0(st.cf)+'</b><span>Encaissé moins dépenses et échéances de crédit</span></div>';
- h+='<div class="kpis"><div><span>Encaissé</span><b>'+eur0(st.rev)+'</b></div><div><span>Dépenses</span><b>'+eur0(st.dep)+'</b></div><div><span>Échéances de crédit</span><b>'+eur0(st.cred)+'</b></div><div class="'+(st.imp>0?'alert':'')+'"><span>Impayés</span><b>'+eur0(st.imp)+'</b></div><div><span>Occupation</span><b>'+pct(st.occ)+'</b></div><div><span>Capital restant dû</span><b>'+(st.hasLoan?eur0(st.crd):'—')+'</b></div></div>';
+ h+='<div class="kpis"><div><span>Encaissé</span><b>'+eur0(st.rev)+'</b></div><div><span>Dépenses</span><b>'+eur0(st.dep)+'</b></div><div><span>Échéances de crédit</span><b>'+eur0(st.cred)+'</b></div><div class="'+(st.imp>0?'alert':'')+'"><span>Impayés</span><b>'+eur0(st.imp)+'</b></div><div><span>Occupation</span><b>'+pct(st.occ)+'</b></div><div><span>Capital restant dû</span><b>'+(st.hasLoan?eur0(st.crd):'—')+'</b></div><div class="wide"><span>Dépôts de garantie détenus, à rendre</span><b>'+eur0(S.biens.reduce((a,b)=>a+depHeld(b),0))+'</b><span>Non comptés dans l\'encaissé ni dans la rentabilité</span></div></div>';
  if(st.hasLoan)h+='<div class="card"><div class="yield"><span>Intérêts payés<b>'+eur0(st.it)+'</b></span><span>À combler de ta poche<b class="'+(st.gap>st.prov+0.5?'neg':'')+'">'+eur0(st.gap)+'</b></span><span>Provisions versées<b>'+eur0(st.prov)+'</b></span></div><p class="sub" style="margin:8px 0 0">« À combler » : part des échéances que le loyer encaissé ne couvre pas, mois par mois.</p></div>';
  h+='<div class="sec"><h2>À faire</h2><span class="sub">'+(rem.length?rem.length+' rappel'+(rem.length>1?'s':''):'')+'</span></div><div class="card">'+(rem.length?rem.map(r=>
   '<div class="rem"><span class="dot'+(r.urg?' urg':'')+'"></span><div class="grow"><b>'+esc(r.titre)+'</b><div class="sub">'+esc(r.b.nom)+' · '+esc(r.txt)+'</div><div class="row"><button class="btn sm ghost" data-a="remGo" data-id="'+r.b.id+'" data-act="'+r.act+'">'+(r.act==='bien'?'Voir':'Mettre à jour')+'</button><button class="btn sm ghost" data-a="done" data-k="'+esc(r.k)+'">C\'est fait</button></div></div></div>').join(''):'<p class="sub" style="margin:0">Rien à signaler. Les rappels apparaissent ici avant une fin de bail, une révision de loyer, une échéance d\'assurance, ou quand un document reste à signer.</p>')+'</div>';
@@ -417,7 +431,7 @@ function vBiens(){
  if(!S.biens.length)return h+'<div class="card empty">Aucun bien pour l\'instant.<br><br><button class="btn" data-a="addBien">Ajouter mon premier bien</button></div>';
  return h+S.biens.map(b=>{const bl=b.bail&&covers(b.bail,p)?b.bail:null;
   return '<button class="item" data-a="openBien" data-id="'+b.id+'"><span class="grow"><b>'+esc(b.nom)+'</b><span class="sub">'+esc(b.type)+(b.adresse?' · '+esc(b.adresse):'')+'</span><br>'+
-  (bl?'<span class="chip">Loué · '+esc(bl.locataire)+'</span> '+chip(statut(b,p,bl)):'<span class="chip">Vacant</span>')+'</span><span class="chev">›</span></button>'}).join('');
+  (bl?'<span class="chip">Loué · '+esc(bl.locataire)+'</span> '+chip(statut(b,p,bl)):'<span class="chip">Vacant</span>')+(depHeld(b)?' <span class="chip dep">Dépôt détenu '+eur0(depHeld(b))+'</span>':'')+'</span><span class="chev">›</span></button>'}).join('');
 }
 function vBien(b){
  const B=b.bail,Y=ui.y,st=yearStats(Y,b),P=st.per[b.id],pr=num(b.prix),L=loan(b),cp=curP();
@@ -433,11 +447,14 @@ function vBien(b){
   (B.notes?'<dt>Notes</dt><dd>'+esc(B.notes)+'</dd>':'')+'</dl><h3 class="h3">Documents et signatures</h3>'+docRows(b,B)+'<div class="row" style="margin-top:12px"><button class="btn sm ghost" data-a="editBail" data-id="'+b.id+'">Modifier le bail</button><button class="btn sm danger" data-a="endBail" data-id="'+b.id+'">Terminer le bail</button></div>';
  }else h+='<p class="sub">Aucun locataire actuellement.</p><button class="btn" data-a="editBail" data-id="'+b.id+'">+ Ajouter un locataire</button>';
  h+='</div>';
+ {const ds=depots(b),tot=ds.reduce((a,d)=>a+d.amt,0);
+  h+='<div class="card"><h2>Dépôt de garantie</h2>'+(ds.length?'<div class="bigv"><span>Détenu, à rendre</span><b>'+eur0(tot)+'</b></div>'+ds.map(d=>'<div class="rem"><div class="grow"><b>'+esc(d.who)+'</b><div class="sub">'+(d.cur?'Bail en cours':'Bail terminé, restitution en attente')+(d.date?' · encaissé le '+fmtD(d.date):'')+'</div></div><b class="nw">'+eur(d.amt)+'</b></div>').join('')
+   :'<p class="sub" style="margin:4px 0 0">Aucun dépôt détenu pour ce bien.</p>')+'<p class="sub" style="margin:8px 0 0">Le dépôt appartient au locataire jusqu\'à sa restitution. Il n\'est compté ni dans l\'encaissé, ni dans le cash-flow, ni dans la rentabilité. Les retenues éventuelles non plus.</p></div>'}
  h+='<div class="card"><h2>Crédit</h2>';
  if(L){const c=b.credit,a=loanAt(L,cp),x=payOf(b.id,cp),r=x?num(x.recu):0,bal=P.prov-P.gap;
   h+='<dl>'+(c.banque?'<dt>Banque</dt><dd>'+esc(c.banque)+'</dd>':'')+'<dt>Montant emprunté</dt><dd class="nw">'+eur0(L.P)+'</dd><dt>Taux</dt><dd>'+num(c.taux).toLocaleString('fr-FR')+' %</dd><dt>Durée</dt><dd>'+Math.round(num(c.duree))+' mois · fin en '+perL(L.last)+'</dd>'+
-  '<dt>Mensualité</dt><dd class="nw">'+eur(L.M)+(L.ass?' + '+eur(L.ass)+' d\'assurance':'')+'</dd><dt>Capital restant dû</dt><dd class="nw"><b>'+eur0(crdAt(L,cp))+'</b></dd><dt>Coût total des intérêts</dt><dd class="nw">'+eur0(L.tot)+'</dd></dl>';
-  if(a)h+='<div class="month-box"><b>Ce mois-ci</b><div class="yield"><span>Échéance<b>'+eur(a.ech)+'</b></span><span>Loyer encaissé<b>'+eur(r)+'</b></span><span>À combler<b class="'+(a.ech>r?'neg':'')+'">'+eur(Math.max(0,a.ech-r))+'</b></span></div></div>';
+  (L.re?'<dt>Report d\'échéances</dt><dd>'+perL(L.rs)+' à '+perL(L.re)+(L.part?' · intérêts payés':' · intérêts ajoutés au capital'+(L.capi?' ('+eur0(L.capi)+')':''))+'</dd><dt>Mensualité après report</dt><dd class="nw">'+eur(L.M2)+'</dd>':'')+'<dt>Mensualité'+(L.re?' avant report':'')+'</dt><dd class="nw">'+eur(L.M)+(L.ass?' + '+eur(L.ass)+' d\'assurance':'')+'</dd><dt>Capital restant dû</dt><dd class="nw"><b>'+eur0(crdAt(L,cp))+'</b></dd><dt>Coût total des intérêts</dt><dd class="nw">'+eur0(L.tot)+'</dd></dl>';
+  if(a)h+='<div class="month-box"><b>Ce mois-ci'+(a.rep?' · report en cours, seule l\'assurance'+(L.part?' et les intérêts sont prélevés':' est prélevée'):'')+'</b><div class="yield"><span>Échéance<b>'+eur(a.ech)+'</b></span><span>Loyer encaissé<b>'+eur(r)+'</b></span><span>À combler<b class="'+(a.ech>r?'neg':'')+'">'+eur(Math.max(0,a.ech-r))+'</b></span></div></div>';
   h+='<div class="yield"><span>Intérêts '+Y+'<b>'+eur0(P.it)+'</b></span><span>À combler '+Y+'<b>'+eur0(P.gap)+'</b></span><span>Provisions '+Y+'<b>'+eur0(P.prov)+'</b></span></div>'+
   (P.gap>0.5||P.prov>0?'<p class="sub">'+(bal>=-0.5?'Les provisions versées couvrent l\'écart de l\'année.':'Il reste '+eur0(-bal)+' à verser pour couvrir l\'écart de l\'année.')+'</p>':'')+
   '<div class="row" style="margin-top:10px"><button class="btn sm ghost" data-a="editCredit" data-id="'+b.id+'">Modifier le crédit</button><button class="btn sm ghost" data-a="addProv" data-id="'+b.id+'" data-v="'+Math.round(Math.max(0,(a?a.ech:0)-r))+'">+ Provision</button><button class="btn sm danger" data-a="delCredit" data-id="'+b.id+'">Supprimer</button></div>';
@@ -538,7 +555,7 @@ function editBail(id){
   {k:'debut',l:'Début du bail',t:'date',half:1,req:1},{k:'fin',l:'Fin prévue',t:'date',half:1},{k:'duree',l:'Durée / renouvellement'},
   {k:'loyer',l:'Loyer hors charges (€)',t:'number',half:1,req:1},{k:'charges',l:'Charges (€)',t:'number',half:1},
   {k:'jour',l:'Jour d\'échéance (1 à 31)',t:'number',req:1},
-  {k:'depot',l:'Dépôt de garantie (€)',t:'number',half:1},{k:'depotDate',l:'Versé le',t:'date',half:1},{k:'depotVerse',l:'Dépôt de garantie versé',t:'chk'},
+  {k:'depot',l:'Dépôt de garantie (€)',t:'number',half:1},{k:'depotDate',l:'Versé le',t:'date',half:1},{k:'depotVerse',l:'Dépôt de garantie versé et encaissé',t:'chk'},
   {k:'dateRevision',l:'Date de révision du loyer',t:'date',h:'Optionnel. Par défaut, la date anniversaire du bail.'},
   {k:'assurance',l:'Assurance du locataire valable jusqu\'au',t:'date',h:'Un rappel apparaît 30 jours avant.'},
   {k:'notes',l:'Notes',t:'area'}],B,o=>{o.jour=Math.min(31,Math.max(1,Math.round(num(o.jour))||1));o.docs=B.docs||{};b.bail=o});
@@ -547,7 +564,10 @@ function editCredit(id){
  const b=bienOf(id),c=b.credit||{montant:'',taux:'',duree:'',debut:'',assurance:'',mensualite:'',banque:''};
  form(b.credit?'Modifier le crédit':'Nouveau crédit',[{k:'banque',l:'Banque'},{k:'montant',l:'Montant emprunté (€)',t:'number',req:1},{k:'taux',l:'Taux annuel (%)',t:'number',half:1,req:1},{k:'duree',l:'Durée (mois)',t:'number',half:1,req:1,h:'Ex. : 240 pour 20 ans'},
   {k:'debut',l:'Date de la 1re échéance',t:'date',req:1},{k:'assurance',l:'Assurance emprunteur (€/mois)',t:'number'},
-  {k:'mensualite',l:'Mensualité hors assurance (€)',t:'number',h:'Laisse vide pour la calculer. Renseigne-la si ton tableau d\'amortissement donne un autre montant.'}],c,o=>{b.credit=o;LC.delete(b.id)},
+  {k:'mensualite',l:'Mensualité hors assurance (€)',t:'number',h:'Laisse vide pour la calculer. Renseigne-la si ton tableau d\'amortissement donne un autre montant.'},
+  {k:'reportDebut',l:'Report d\'échéances : début',t:'date',half:1,h:'Optionnel'},{k:'reportMois',l:'Durée du report (mois)',t:'number',half:1},
+  {k:'reportType',l:'Type de report',t:'sel',o:['Report total (intérêts ajoutés au capital)','Report partiel (intérêts payés)']},
+  {k:'mensualiteApres',l:'Mensualité après le report (€)',t:'number',h:'Optionnel. Sinon, recalculée sur les échéances restantes.'}],c,o=>{b.credit=o;LC.delete(b.id)},
   'Les échéances sont calculées automatiquement (prêt à mensualités constantes) et comptées dans les statistiques.');
 }
 function docForm(id,k,hi){
