@@ -312,7 +312,7 @@ function loan(b){
  const c=b&&b.credit;if(!c||!num(c.montant)||!num(c.duree)||!c.debut)return null;
  const P=num(c.montant),n=Math.round(num(c.duree)),r=num(c.taux)/1200,M=num(c.mensualite)||(r?P*r/(1-Math.pow(1+r,-n)):P/n);
  const rs=c.reportDebut?c.reportDebut.slice(0,7):'',rm=Math.max(0,Math.round(num(c.reportMois))),re=rs&&rm?shiftP(rs,rm-1):'',part=String(c.reportType||'').startsWith('Report partiel');
- const k=[P,n,r,M,c.debut,num(c.assurance),rs,rm,part,num(c.mensualiteApres)].join('|');
+ const k=[P,n,r,M,c.debut,num(c.assurance),rs,rm,part,num(c.mensualiteApres),c.crdRef,c.crdRefDate].join('|');const aP=c.crdRefDate&&c.crdRef!==''&&c.crdRef!=null?c.crdRefDate.slice(0,7):'';
  const hit=LC.get(b.id);if(hit&&hit.k===k)return hit;
  const rows={};let rem=P,p=c.debut.slice(0,7),tot=0,done=0,Mc=M,M2=0,capi=0,guard=0;
  while(done<n&&rem>0.005&&guard++<1200){
@@ -320,7 +320,7 @@ function loan(b){
   if(re&&p>=rs&&p<=re){
    if(part){tot+=it;rows[p]={pay:it,it,cap:0,crd:rem,rep:true}}else{rem+=it;capi+=it;rows[p]={pay:0,it:0,cap:0,crd:rem,rep:true}}
    if(p===re){const left=n-done;M2=num(c.mensualiteApres)||(r?rem*r/(1-Math.pow(1+r,-left)):rem/left);Mc=M2}
-  }else{const cap=Math.min(rem,Mc-it);rem-=cap;tot+=it;done++;rows[p]={pay:cap+it,it,cap,crd:Math.max(0,rem)}}
+  }else{const cap=Math.min(rem,Mc-it);rem-=cap;tot+=it;done++;if(p===aP)rem=num(c.crdRef);rows[p]={pay:cap+it,it,cap,crd:Math.max(0,rem)}}
   p=shiftP(p,1)}
  const L={k,P,M,M2,ass:num(c.assurance),rows,first:c.debut.slice(0,7),last:shiftP(p,-1),tot,capi,rs,re,part};LC.set(b.id,L);return L;
 }
@@ -567,7 +567,8 @@ function editCredit(id){
   {k:'mensualite',l:'Mensualité hors assurance (€)',t:'number',h:'Laisse vide pour la calculer. Renseigne-la si ton tableau d\'amortissement donne un autre montant.'},
   {k:'reportDebut',l:'Report d\'échéances : début',t:'date',half:1,h:'Optionnel'},{k:'reportMois',l:'Durée du report (mois)',t:'number',half:1},
   {k:'reportType',l:'Type de report',t:'sel',o:['Report total (intérêts ajoutés au capital)','Report partiel (intérêts payés)']},
-  {k:'mensualiteApres',l:'Mensualité après le report (€)',t:'number',h:'Optionnel. Sinon, recalculée sur les échéances restantes.'}],c,o=>{b.credit=o;LC.delete(b.id)},
+  {k:'mensualiteApres',l:'Mensualité après le report (€)',t:'number',h:'Optionnel. Sinon, recalculée sur les échéances restantes.'},
+  {k:'crdRef',l:'Capital restant dû connu (€)',t:'number',half:1,h:'Optionnel. Recale le calcul sur ton relevé.'},{k:'crdRefDate',l:'À la date du',t:'date',half:1}],c,o=>{b.credit=o;LC.delete(b.id)},
   'Les échéances sont calculées automatiquement (prêt à mensualités constantes) et comptées dans les statistiques.');
 }
 function docForm(id,k,hi){
