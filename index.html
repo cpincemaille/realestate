@@ -183,6 +183,8 @@ textarea{min-height:80px;resize:vertical}
 .bigv{margin:6px 0 4px}.bigv span{font-size:14px;color:var(--mute)}.bigv b{display:block;font:var(--fw) 34px/1.1 var(--fh);margin:2px 0 6px}
 .fbar{display:flex;gap:8px;margin:12px 0 0;padding-bottom:2px}.fchip{flex:none;min-height:40px;padding:6px 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14px var(--fb);cursor:pointer;white-space:nowrap}.fchip.on{background:var(--acc);color:var(--accInk);border-color:var(--gInk,var(--acc));box-shadow:0 0 0 1px var(--gInk,var(--acc))}
 .app>.fbar+.sub.ground{margin:10px 0 0}
+.hero .after{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.hero .after b{font-size:clamp(24px,7vw,32px)}
+.fgrid{display:grid;gap:10px;margin:10px 0}.fopt{border:1.5px solid var(--line);border-radius:min(var(--r),14px);padding:12px}.fopt.sel{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}.fopt>b{display:block;font-size:16px}.fopt .sub{margin:8px 0 0}
 .chip.dep{border:1.5px solid var(--line);background:transparent}
 .month-box{background:var(--soft);border-radius:min(var(--r),14px);padding:10px 12px;margin:6px 0 12px}
 .month-box .yield{margin-top:4px}
@@ -418,7 +420,8 @@ function vBilan(){
  h+='<div class="stepper"><button data-a="prevY" aria-label="Année précédente">‹</button><strong>'+Y+(isCur?' (en cours)':'')+'</strong><button data-a="nextY" aria-label="Année suivante">›</button></div>';
  if(S.biens.length>1)h+='<div class="fbar scroll" role="tablist">'+[['','Tous les biens'],...S.biens.map(b=>[b.id,b.nom])].map(([id,n])=>'<button role="tab" class="fchip'+((ui.fb||'')===id?' on':'')+'" aria-selected="'+((ui.fb||'')===id)+'" data-a="fb" data-id="'+id+'">'+esc(n)+'</button>').join('')+'</div>';
  if(FB){const P=st.per[FB.id];h+='<p class="sub ground">'+(P.sd?'En location depuis le '+fmtD(P.sd)+'. Rien n\'est compté avant cette date.':'Pas encore mis en location : rien n\'est compté.')+'</p>'}
- h+='<div class="card hero" style="margin-top:12px"><span>Cash-flow '+Y+'</span><b class="'+(st.cf<0?'neg':'')+'">'+eur0(st.cf)+'</b><span>Encaissé moins dépenses et échéances de crédit</span></div>';
+ const tx=(FB?[FB]:S.biens).reduce((a,b)=>a+taxOf(b,Y).chosen.imp,0);
+ h+='<div class="card hero" style="margin-top:12px"><span>Cash-flow '+Y+'</span><b class="'+(st.cf<0?'neg':'')+'">'+eur0(st.cf)+'</b><span>Encaissé moins dépenses et échéances de crédit</span><div class="after"><span>Après impôt estimé ('+eur0(tx)+')</span><b class="'+(st.cf-tx<0?'neg':'')+'">'+eur0(st.cf-tx)+'</b></div></div>';
  h+='<div class="kpis"><div><span>Encaissé</span><b>'+eur0(st.rev)+'</b></div><div><span>Dépenses</span><b>'+eur0(st.dep)+'</b></div><div><span>Échéances de crédit</span><b>'+eur0(st.cred)+'</b></div><div class="'+(st.imp>0?'alert':'')+'"><span>Impayés</span><b>'+eur0(st.imp)+'</b></div><div><span>Occupation</span><b>'+pct(st.occ)+'</b></div><div><span>Capital restant dû</span><b>'+(st.hasLoan?eur0(st.crd):'—')+'</b></div><div class="wide"><span>Dépôts de garantie détenus, à rendre</span><b>'+eur0((FB?[FB]:S.biens).reduce((a,b)=>a+depHeld(b),0))+'</b><span>Non comptés dans l\'encaissé ni dans la rentabilité</span></div></div>';
  if(st.hasLoan)h+='<div class="card"><div class="yield"><span>Intérêts payés<b>'+eur0(st.it)+'</b></span><span>À combler de ta poche<b class="'+(st.gap>st.prov+0.5?'neg':'')+'">'+eur0(st.gap)+'</b></span><span>Provisions versées<b>'+eur0(st.prov)+'</b></span></div><p class="sub" style="margin:8px 0 0">« À combler » : part des échéances que le loyer encaissé ne couvre pas, mois par mois.</p></div>';
  h+='<div class="sec"><h2>À faire</h2><span class="sub">'+(rem.length?rem.length+' rappel'+(rem.length>1?'s':''):'')+'</span></div><div class="card">'+(rem.length?rem.map(r=>
@@ -432,7 +435,7 @@ function vBilan(){
  h+='</div>';
  if(S.biens.length&&!FB){
   h+='<div class="sec"><h2>Par bien</h2></div>'+S.biens.map(b=>{const p=st.per[b.id],pr=num(b.prix),cf=p.rev-p.dep-p.cred;
-   return '<button class="item" data-a="openBien" data-id="'+b.id+'"><span class="grow"><b>'+esc(b.nom)+'</b><span class="yield"><span>Encaissé<b>'+eur0(p.rev)+'</b></span><span>Dépenses<b>'+eur0(p.dep)+'</b></span><span>Crédit<b>'+eur0(p.cred)+'</b></span><span>Cash-flow<b class="'+(cf<0?'neg':'')+'">'+eur0(cf)+'</b></span>'+
+   return '<button class="item" data-a="openBien" data-id="'+b.id+'"><span class="grow"><b>'+esc(b.nom)+'</b><span class="yield"><span>Encaissé<b>'+eur0(p.rev)+'</b></span><span>Dépenses<b>'+eur0(p.dep)+'</b></span><span>Crédit<b>'+eur0(p.cred)+'</b></span><span>Cash-flow<b class="'+(cf<0?'neg':'')+'">'+eur0(cf)+'</b></span><span>Après impôt<b class="'+(cf-taxOf(b,Y).chosen.imp<0?'neg':'')+'">'+eur0(cf-taxOf(b,Y).chosen.imp)+'</b></span>'+
    rdtHtml(p,pr)+'</span>'+(pr?'':'<span class="sub">Ajoute le prix d\'achat pour voir le rendement.</span>')+'</span><span class="chev">›</span></button>'}).join('');
   h+='<p class="sub">Chaque bien n\'est compté qu\'à partir de sa mise en location (début du premier bail, sauf date indiquée dans sa fiche). Rendement brut : loyers hors charges divisés par le prix d\'achat. Rendement net : après dépenses, intérêts et assurance d\'emprunt (le capital remboursé n\'est pas une charge). Avant impôts. Sur moins de 12 mois de location, les rendements sont ramenés à l\'année.</p>';
  }
@@ -473,6 +476,7 @@ function vBien(b){
   '<div class="row" style="margin-top:10px"><button class="btn sm ghost" data-a="editCredit" data-id="'+b.id+'">Modifier le crédit</button><button class="btn sm ghost" data-a="addProv" data-id="'+b.id+'" data-v="'+Math.round(Math.max(0,(a?a.ech:0)-r))+'">+ Provision</button><button class="btn sm danger" data-a="delCredit" data-id="'+b.id+'">Supprimer</button></div>';
  }else h+='<p class="sub">Aucun crédit renseigné. Ajoute-le pour suivre les échéances, le capital restant dû et le cash-flow.</p><button class="btn" data-a="editCredit" data-id="'+b.id+'">+ Ajouter un crédit</button>';
  h+='</div>';
+ h+=fiscCard(b,Y);
  h+='<div class="card"><h2>Rendement '+Y+'</h2><div class="yield"><span>Encaissé<b>'+eur0(P.rev)+'</b></span><span>Dépenses<b>'+eur0(P.dep)+'</b></span><span>Crédit<b>'+eur0(P.cred)+'</b></span><span>Cash-flow<b class="'+(st.cf<0?'neg':'')+'">'+eur0(st.cf)+'</b></span>'+rdtHtml(P,pr)+'</div>'+(pr?'':'<p class="sub">Renseigne le prix d\'achat pour calculer le rendement.</p>')+'</div>';
  const ds=S.depenses.filter(d=>d.bienId===b.id).sort((a,c)=>c.date.localeCompare(a.date));
  h+='<div class="sec"><h2>Dépenses</h2><button class="btn sm" data-a="addDep" data-id="'+b.id+'">+ Dépense</button></div>';
@@ -517,12 +521,51 @@ function vReglages(){
  return head('Réglages')+installCard()+
  '<div class="card"><h2>Code PIN</h2>'+(S.lock?'<p class="sub">Activé. L\'application se verrouille à l\'ouverture et après une minute en arrière-plan.</p><div class="row"><button class="btn ghost" data-a="pinChange">Changer le code</button><button class="btn danger" data-a="pinOff">Désactiver</button></div>':'<p class="sub">Protège l\'accès à l\'application par un code de 4 à 6 chiffres.</p><button class="btn" data-a="pinOn">Activer le code PIN</button>')+'</div>'+
  '<div class="card"><h2>Style de l\'application</h2><p class="sub">Touche un style pour l\'essayer tout de suite.</p>'+tiles()+'</div>'+
+ '<div class="card"><h2>Fiscalité</h2><p class="sub">TMI '+num(fiscG().tmi)+' %'+(fiscG().depart?' · non-résident depuis le '+fmtD(fiscG().depart)+' (taux '+num(fiscG().tauxNR)+' %)':'')+'. Sert aux estimations d\'impôt de chaque bien.</p><button class="btn sm ghost" data-a="editFiscG">Modifier</button></div>'+
  '<div class="card"><h2>Bailleur</h2><p class="sub">Ces informations apparaissent sur les quittances.</p><dl><dt>Nom</dt><dd>'+(esc(L.nom)||'<span style="color:var(--red)">À renseigner</span>')+'</dd><dt>Adresse</dt><dd>'+(esc(L.adresse)||'—')+'</dd><dt>Fait à</dt><dd>'+(esc(L.ville)||'—')+'</dd></dl><button class="btn sm ghost" data-a="editBailleur">Modifier</button></div>'+
  '<div class="card"><h2>Exports</h2><p class="sub">Tableaux lisibles dans Excel ou Numbers.</p><div class="row"><button class="btn ghost" data-a="csv">Loyers (CSV)</button><button class="btn ghost" data-a="csvDep">Dépenses (CSV)</button></div></div>'+
  '<div class="card"><h2>Sauvegarde</h2><p class="sub">Les données restent dans ce navigateur, sur ce téléphone. Sauvegarde-les régulièrement : vider le navigateur les efface.</p><div class="row"><button class="btn" data-a="backup">Sauvegarder (fichier)</button><button class="btn ghost" data-a="restore">Restaurer</button></div></div>'+
  '<div class="card"><h2>Tout effacer</h2><p class="sub">Supprime tous les biens, baux, loyers et dépenses de cet appareil.</p><button class="btn danger" data-a="wipe">Effacer toutes les données</button></div>';
 }
 
+/* ---------- Fiscalité (estimation) ---------- */
+const FDEF={tmi:30,depart:'',tauxNR:20,psFonc:17.2,psBIC:18.6,psNR:17.2};
+const fiscG=()=>({...FDEF,...(S.fisc||{})});
+const isMeuble=b=>{const bl=b.bail||(b.historique||[])[0];return !!bl&&bl.typeBail==='Meublé'};
+const REG={mbic:'Micro-BIC',rbic:'LMNP au réel',mf:'Micro-foncier',rf:'Foncier au réel'};
+function taxOf(b,Y){
+ const G=fiscG(),F={terrain:15,dureeBati:30,mobilier:'',dureeMob:7,base:'',regime:'auto',...(b.fisc||{})};
+ const P=yearStats(Y,b).per[b.id],cp=curP(),sd=P.sd,nrP=G.depart?G.depart.slice(0,7):'9999-12';
+ let wR=0,wT=0;for(let m=1;m<=12;m++){const p=Y+'-'+pad(m);if(p>cp)break;const f=fracOf(sd,p);if(!f)continue;wT+=f;if(p<=nrP)wR+=f}
+ const frR=wT?wR/wT:1,meub=isMeuble(b);
+ const R=P.rev,C=P.dep+P.it+P.ass,base0=num(F.base)||num(b.prix);
+ const A=meub?((base0*(1-num(F.terrain)/100)/Math.max(1,num(F.dureeBati)))+(num(F.mobilier)/Math.max(1,num(F.dureeMob))))*(P.act/12):0;
+ const ir=frR*num(G.tmi)/100+(1-frR)*num(G.tauxNR)/100,ps=frR*num(meub?G.psBIC:G.psFonc)/100+(1-frR)*num(G.psNR)/100;
+ const mk=(k,base,extra)=>{base=Math.max(0,base);const imp=base*(ir+ps);return{k,lbl:REG[k],base,imp,cf:R-P.dep-P.cred-imp,nn:P.act>0&&num(b.prix)?(P.hc-P.dep-P.it-P.ass-imp)*12/P.act/num(b.prix):NaN,...extra}};
+ const opts=[];
+ if(meub){opts.push(mk('mbic',R*0.5,{note:'Abattement forfaitaire de 50 %. Intérêts et charges non déduits.'}));
+  const r0=R-C,used=r0>0?Math.min(A,r0):0;opts.push(mk('rbic',r0-used,{note:'Charges, intérêts et assurance déduits ('+eur0(C)+'), puis amortissements ('+eur0(used)+' utilisés'+(A-used>0.5?', '+eur0(A-used)+' reportés':'')+').'+(r0<0?' Déficit de '+eur0(-r0)+' reportable sur tes futurs revenus meublés (10 ans).':''),amort:A}))}
+ else{const an=P.act?R*12/P.act:0;opts.push(mk('mf',R*0.7,{note:'Abattement forfaitaire de 30 %.'+(R>15000?' Non applicable : tes loyers de l\'année dépassent le plafond de 15 000 €.':an>15000?' Sur une année pleine, tes loyers ('+eur0(an)+') dépasseront le plafond de 15 000 € : le réel deviendra obligatoire.':''),warn:R>15000}));
+  const r0=R-C;opts.push(mk('rf',r0,{note:'Charges, intérêts et assurance d\'emprunt déduits ('+eur0(C)+').'+(r0<0?' Déficit de '+eur0(-r0)+'. La part due aux intérêts ne se reporte que sur tes futurs revenus fonciers.':'')}))}
+ const best=opts.filter(o=>!o.warn).sort((a,c)=>a.imp-c.imp)[0]||opts[0];
+ const chosen=opts.find(o=>REG[o.k]===F.regime)||best;
+ return{opts,best,chosen,frR,ir,ps,F,P,meub,auto:!opts.find(o=>REG[o.k]===F.regime)};
+}
+function fiscCard(b,Y){
+ const T=taxOf(b,Y);if(!T.P.act)return '<div class="card"><h2>Fiscalité '+Y+'</h2><p class="sub">Pas de location sur cette période : rien à déclarer.</p></div>';
+ return '<div class="card"><h2>Fiscalité '+Y+' (estimation)</h2><p class="sub">'+(T.meub?'Location meublée (BIC)':'Location vide (revenus fonciers)')+' · '+(T.frR>=0.999?'résident, TMI '+num(fiscG().tmi)+' %':T.frR<=0.001?'non-résident, taux '+num(fiscG().tauxNR)+' %':'résident puis non-résident en cours d\'année')+'</p>'+
+ '<div class="fgrid">'+T.opts.map(o=>'<div class="fopt'+(o===T.chosen?' sel':'')+'"><b>'+o.lbl+(o===T.best?' <span class="chip dok">Le moins imposé</span>':'')+(o===T.chosen&&!T.auto?' <span class="chip">Ton régime</span>':'')+'</b><div class="yield"><span>Base imposable<b>'+eur0(o.base)+'</b></span><span>Impôt + PS<b>'+eur0(o.imp)+'</b></span><span>Cash-flow après impôt<b class="'+(o.cf<0?'neg':'')+'">'+eur0(o.cf)+'</b></span></div><p class="sub">'+esc(o.note)+(isFinite(o.nn)?' Rendement net après impôt : '+pct(o.nn)+(T.P.act<11.95?' (annualisé).':'.'):'')+'</p></div>').join('')+'</div>'+
+ '<div class="row"><button class="btn sm ghost" data-a="editFisc" data-id="'+b.id+'">Régime et amortissements</button></div></div>';
+}
+function editFisc(id){
+ const b=bienOf(id),m=isMeuble(b),F={terrain:15,dureeBati:30,mobilier:'',dureeMob:7,base:'',regime:'Je ne sais pas encore',...(b.fisc||{})};
+ const fl=[{k:'regime',l:'Ton régime fiscal',t:'sel',o:['Je ne sais pas encore',...(m?[REG.mbic,REG.rbic]:[REG.mf,REG.rf])]}];
+ if(m)fl.push({k:'base',l:'Valeur à amortir (€)',t:'number',h:'Par défaut, le prix d\'achat ('+eur0(b.prix)+'). Ton comptable peut retenir un autre montant.'},{k:'terrain',l:'Part du terrain (%)',t:'number',half:1,h:'Non amortissable. Souvent 10 à 20 %.'},{k:'dureeBati',l:'Durée bâti (ans)',t:'number',half:1},{k:'mobilier',l:'Valeur du mobilier (€)',t:'number',half:1},{k:'dureeMob',l:'Durée mobilier (ans)',t:'number',half:1});
+ form('Fiscalité · '+b.nom,fl,F,o=>{b.fisc=o},'Ces réglages servent à une estimation. Seule ta déclaration (ou ton comptable) fait foi.');
+}
+function editFiscG(){
+ form('Paramètres fiscaux',[{k:'tmi',l:'Tranche marginale quand tu es résident (%)',t:'number'},{k:'depart',l:'Date de départ de France (non-résident ensuite)',t:'date',h:'Laisse vide si tu es résident français.'},{k:'tauxNR',l:'Taux d\'impôt non-résident (%)',t:'number',half:1,h:'20 % minimum en principe.'},{k:'psNR',l:'Prélèvements sociaux non-résident (%)',t:'number',half:1},{k:'psFonc',l:'Prélèvements sociaux location vide (%)',t:'number',half:1},{k:'psBIC',l:'Prélèvements sociaux meublé (%)',t:'number',half:1}],fiscG(),o=>{S.fisc=o},'Valeurs par défaut issues des règles 2026. Vérifie-les avec ta situation.');
+}
 function installCard(){
  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
  if(standalone)return '';
@@ -769,7 +812,7 @@ const A={
  addDep:e=>depForm(e.dataset.id),editDep:e=>{const x=S.depenses.find(y=>y.id===e.dataset.id);x&&depForm(x.bienId,x)},
  allDep:()=>{ui.allDep=true;render()},allPay:()=>{ui.allPay=true;render()},
  quit:e=>quit(e.dataset.id),prevM:()=>{ui.p=shiftP(ui.p,-1);render()},nextM:()=>{ui.p=shiftP(ui.p,1);render()},
- prevY:()=>{ui.y--;render()},fb:e=>{ui.fb=e.dataset.id||null;render()},nextY:()=>{ui.y++;render()},
+ prevY:()=>{ui.y--;render()},editFisc:e=>editFisc(e.dataset.id),editFiscG:()=>editFiscG(),fb:e=>{ui.fb=e.dataset.id||null;render()},nextY:()=>{ui.y++;render()},
  done:e=>{S.done[e.dataset.k]=today();save();render();toast('Rappel retiré')},
  remGo:e=>{const id=e.dataset.id,a=e.dataset.act;ui.bien=id;ui.tab='biens';render();scrollTo(0,0);
   if(a==='bail')editBail(id);else if(a.startsWith('hist'))hist(id,a.slice(4));else if(a.startsWith('doc-'))docForm(id,a.slice(4));else if(a.startsWith('hdoc-'))docForm(id,'edls',a.slice(5))},
